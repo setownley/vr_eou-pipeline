@@ -1,0 +1,8 @@
+.venv/
+pycache/
+*.pyc
+*.pyo
+.env
+.whisper.cpp
+.voice_archives
+.__pycache__
