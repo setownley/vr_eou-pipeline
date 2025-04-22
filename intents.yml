@@ -1,0 +1,80 @@
+# intents.yml - Complete updated version
+Greeting:
+  - hi
+  - hello
+  - good morning
+  - hey there
+  - hi there
+  - hello, how are you?
+  - hey
+  - good afternoon
+  - good evening
+  - greetings
+  - howdy
+  - is anyone there?
+  - nice to meet you
+  - hello, I need help
+  - hey, are you open?
+  
+CheckIn:
+  - I'm here for my appointment
+  - I have a booking with Dr Smith
+  - here for my visit
+  - I'm here to see Dr Johnson
+  - checking in for my appointment
+  - I have an appointment today
+  - I'm scheduled to see Dr. Miller
+  - I need to check in
+  - here for my 3 o'clock
+  - got an appointment with Dr. Chen
+  - checking in for my consultation
+  - my appointment is at 2pm
+  - I'm on the schedule for today
+  - I have a meeting with the doctor
+  - Dr. Patel is expecting me
+
+Facilities:
+  - where is the bathroom
+  - where's the restroom
+  - toilet
+  - where can I find the bathroom
+  - restroom location
+  - where to park
+  - is there parking nearby
+  - parking lot
+  - where should I park my car
+  - is there a cafeteria
+  - where can I get water
+  - do you have vending machines
+  - where's the waiting area
+  - which floor is dermatology on
+  - how do I get to radiology
+
+Information:
+  - what are your hours
+  - when do you close
+  - are you open on weekends
+  - how late are you open today
+  - do you take my insurance
+  - what insurance do you accept
+  - how long will I have to wait
+  - what's the wait time
+  - when will the doctor see me
+  - who should I talk to about billing
+  - do I need to pay today
+  - how do I schedule a follow-up
+  - can I get a prescription refill
+  - how do I get my test results
+  - what's your phone number
+
+Unclear:
+  - asdfghjkl
+  - just looking
+  - maybe
+  - hmm
+  - not sure
+  - testing
+  - I don't know
+  - let me think
+  - forget it
+  - never mind

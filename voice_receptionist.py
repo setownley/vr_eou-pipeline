@@ -1,0 +1,352 @@
+# voice_receptionist.py
+import torch
+import sounddevice as sd
+import numpy as np
+import wave
+import time
+import tempfile
+import shutil
+import threading
+import os
+from collections import deque
+import logging
+
+from dialog_manager import DialogManager
+from intent_classifier import IntentClassifier
+from fsm_greeting import GreetingFSM
+from fsm_checkin import CheckInFSM
+from fsm_facilities import FacilitiesFSM
+from fsm_information import InformationFSM
+from reference_data import DoctorDatabase, AppointmentDatabase
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger("voice_receptionist")
+
+# Whisper configuration from whisper_module.py
+WHISPER_BINARY = os.path.join("whisper.cpp", "build", "bin", "Release", "whisper-cli.exe")
+WHISPER_MODEL = os.path.join("whisper.cpp", "models", "ggml-tiny.en.bin")
+WHISPER_PROMPT = "The patient names today are Patel, Manmohan, Sukhdeep, Najat, and Jeevika."
+
+# Silero VAD configuration
+SAMPLE_RATE = 16000
+CHANNELS = 1
+CHUNK_SAMPLES = 512  # Required by Silero at 16kHz
+CHUNK_DURATION_SEC = CHUNK_SAMPLES / SAMPLE_RATE
+MAX_RECORD_TIME = 10
+EOS_TIMEOUT_SEC = 0.6
+SILENCE_FRAMES_REQUIRED = int(EOS_TIMEOUT_SEC / CHUNK_DURATION_SEC)
+PRE_ROLL_SEC = 0.6  # Amount of pre-voice audio to include before trimming
+
+# Add global variables to track latency measurements
+latency_measurements = []
+eos_timestamp = None
+
+def transcribe_wav(filepath):
+    """Transcribe audio using Whisper CLI"""
+    if not os.path.exists(filepath):
+        raise FileNotFoundError(f"[ERROR] Audio file not found: {filepath}")
+    if not os.path.exists(WHISPER_MODEL):
+        raise FileNotFoundError(f"[ERROR] Whisper model not found: {WHISPER_MODEL}")
+    if not os.path.exists(WHISPER_BINARY):
+        raise FileNotFoundError(f"[ERROR] Whisper binary not found: {WHISPER_BINARY}")
+
+    logger.info(f"Transcribing: {filepath}")
+    start_time = time.time()
+
+    cmd = [
+        WHISPER_BINARY,
+        "-m", WHISPER_MODEL,
+        "-f", filepath,
+        "-otxt",
+        "-nt",
+        "--prompt", WHISPER_PROMPT
+    ]
+
+    try:
+        import subprocess
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        if result.returncode != 0:
+            logger.error(f"Whisper CLI failed: {result.stderr}")
+            return ""
+
+        txt_path = filepath + ".txt"
+        if not os.path.exists(txt_path):
+            logger.error("Transcription output not found.")
+            return ""
+
+        with open(txt_path, "r", encoding="utf-8") as f:
+            transcription = f.read().strip()
+            
+        end_time = time.time()
+        logger.info(f"Transcription took {(end_time - start_time)*1000:.0f}ms: {transcription}")
+        return transcription
+    except Exception as e:
+        logger.error(f"Error during transcription: {str(e)}")
+        return ""
+
+def save_wav(filename, audio_data, samplerate):
+    """Save audio data to WAV file"""
+    audio_int16 = np.int16(audio_data * 32767)
+    with wave.open(filename, 'w') as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(samplerate)
+        wf.writeframes(audio_int16.tobytes())
+    logger.info(f"Saved audio to: {filename}")
+
+def capture_voice():
+    """Capture voice using Silero VAD and return transcribed text"""
+    global eos_timestamp  # Use the global variable to store EOS timestamp
+    
+    # Load Silero model
+    model, utils = torch.hub.load(
+        repo_or_dir='snakers4/silero-vad', 
+        model='silero_vad', 
+        force_reload=False
+    )
+    (get_speech_timestamps, save_audio, read_audio, _, _) = utils
+    
+    # State variables
+    recorded_audio = []
+    silence_queue = deque(maxlen=SILENCE_FRAMES_REQUIRED)
+    voice_started = False
+    voice_start_time = None
+    voice_end_time = None
+    eos_time = None
+    stop_event = threading.Event()
+    start_time = time.time()
+    
+    def audio_callback(indata, frames, time_info, status):
+        nonlocal voice_started, voice_start_time, voice_end_time, eos_time, silence_queue
+        global eos_timestamp  # Access the global variable
+        
+        if status:
+            logger.warning(f"Stream status: {status}")
+
+        chunk = indata[:, 0].astype(np.float32).flatten()
+        recorded_audio.append(chunk)
+
+        if len(chunk) != CHUNK_SAMPLES:
+            logger.warning(f"Bad chunk size: {len(chunk)}")
+            return
+
+        # Process with Silero VAD
+        with torch.no_grad():
+            input_tensor = torch.tensor(chunk).unsqueeze(0)
+            speech_prob = model(input_tensor, SAMPLE_RATE).item()
+        is_speech = speech_prob > 0.5
+
+        # Audio level for visualization
+        rms = np.sqrt(np.mean(chunk ** 2))
+        db = 20 * np.log10(rms + 1e-10)
+        current_time = time.time() - start_time
+        
+        # Visual indicator of voice activity
+        indicator = "#" * int(min(20, speech_prob * 20))
+        print(f"\r[{'●' if is_speech else ' '}] {indicator:<20} {speech_prob:.2f}", end="")
+
+        if is_speech:
+            if not voice_started:
+                voice_started = True
+                voice_start_time = current_time
+                print(f"\n[🎤] Voice detected!")
+            silence_queue.clear()
+        else:
+            if voice_started:
+                silence_queue.append(current_time)
+                if len(silence_queue) == SILENCE_FRAMES_REQUIRED:
+                    voice_end_time = silence_queue[0]
+                    eos_time = current_time
+                    
+                    # THIS IS THE KEY ADDITION: Record the timestamp when EOS is detected
+                    # (after 600ms of silence)
+                    eos_timestamp = time.time()
+                    print(f"\n[🛑] Voice ended (EOS detected at {eos_timestamp})")
+                    
+                    stop_event.set()
+                    raise sd.CallbackStop()
+
+    print("\n[🎤] Listening... (speak now)")
+    
+    try:
+        with sd.InputStream(
+            channels=CHANNELS,
+            samplerate=SAMPLE_RATE,
+            dtype='float32',
+            blocksize=CHUNK_SAMPLES,
+            callback=audio_callback
+        ):
+            while not stop_event.wait(timeout=0.1):
+                if time.time() - start_time > MAX_RECORD_TIME:
+                    print("\n[⏱️] Max recording time reached")
+                    break
+    except sd.CallbackStop:
+        pass
+    except KeyboardInterrupt:
+        print("\n[✋] Recording interrupted")
+    except Exception as e:
+        logger.error(f"Recording error: {str(e)}")
+        return ""
+
+    # Check if we captured any voice
+    if not voice_started:
+        print("\n[❌] No voice detected")
+        eos_timestamp = None  # Reset the timestamp if no voice was detected
+        return ""
+        
+    print("\n[💾] Processing audio...")
+    
+    # Combine audio segments
+    audio = np.concatenate(recorded_audio)
+
+    # Trim leading silence with pre-roll padding
+    if voice_start_time is not None:
+        start_sample = max(0, int((voice_start_time - PRE_ROLL_SEC) * SAMPLE_RATE))
+        audio_trimmed = audio[start_sample:]
+    else:
+        audio_trimmed = audio
+
+    # Save to temp file for Whisper
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+        temp_path = tmp.name
+        save_wav(temp_path, audio_trimmed, SAMPLE_RATE)
+
+    # Transcribe with Whisper
+    transcription = transcribe_wav(temp_path)
+    
+    # Create archives directory if it doesn't exist
+    os.makedirs("voice_archives", exist_ok=True)
+    
+    # Archive the audio with timestamp
+    timestamp = time.strftime("%Y%m%d_%H%M%S")
+    output_path = f"voice_archives/audio_{timestamp}.wav"
+    try:
+        shutil.copy(temp_path, output_path)
+    except Exception as e:
+        logger.error(f"Could not archive audio: {str(e)}")
+    
+    # Clean up temp file
+    try:
+        os.unlink(temp_path)
+        if os.path.exists(temp_path + ".txt"):
+            os.unlink(temp_path + ".txt")
+    except:
+        pass
+
+    return transcription
+
+def initialize_dialog_system():
+    """Initialize the Digital Receptionist dialog system"""
+    # Load the intent classifier
+    classifier = IntentClassifier.load('model.joblib')
+    
+    # Setup reference data
+    doctor_db = DoctorDatabase()
+    appointment_db = AppointmentDatabase()
+    
+    # Create and configure the dialog manager
+    dialog_manager = DialogManager(classifier, doctor_db, appointment_db)
+    dialog_manager.register_fsm('Greeting', GreetingFSM)
+    dialog_manager.register_fsm('CheckIn', CheckInFSM)
+    dialog_manager.register_fsm('Facilities', FacilitiesFSM)
+    dialog_manager.register_fsm('Information', InformationFSM)
+    
+    return dialog_manager
+
+def calculate_latency_stats():
+    """Calculate and display latency statistics"""
+    if not latency_measurements:
+        return "No latency measurements recorded yet."
+    
+    avg_latency = sum(latency_measurements) / len(latency_measurements)
+    max_latency = max(latency_measurements)
+    min_latency = min(latency_measurements)
+    
+    return (f"Latency Statistics (EOS to Response):\n"
+            f"  Average: {avg_latency:.2f} ms\n"
+            f"  Min: {min_latency:.2f} ms\n"
+            f"  Max: {max_latency:.2f} ms\n"
+            f"  Total measurements: {len(latency_measurements)}")
+
+def main():
+    """Main function for the voice-enabled Digital Receptionist"""
+    global eos_timestamp, latency_measurements
+    
+    print("\n🏥 Voice-Enabled Digital Receptionist")
+    print("Type 'text' to switch to text input mode")
+    print("Type 'voice' to switch to voice input mode (default)")
+    print("Type 'stats' to see latency statistics")
+    print("Type 'exit' to quit\n")
+    
+    # Initialize dialog system
+    dialog_manager = initialize_dialog_system()
+    
+    # Default to voice input mode
+    input_mode = "voice"
+    
+    while True:
+        if input_mode == "voice":
+            print("\n🎤 Voice input mode (say something or type 'text' to switch)")
+            user_input = capture_voice()
+            
+            # If no voice was detected or transcription failed
+            if not user_input:
+                text_input = input("\n⌨️ Type your input (or mode command): ")
+                if text_input.lower() == 'exit':
+                    break
+                elif text_input.lower() == 'text':
+                    input_mode = "text"
+                    continue
+                elif text_input.lower() == 'voice':
+                    input_mode = "voice"
+                    continue
+                elif text_input.lower() == 'stats':
+                    print(calculate_latency_stats())
+                    continue
+                else:
+                    user_input = text_input
+            
+            print(f"\n👤 You said: {user_input}")
+        else:  # text mode
+            user_input = input("\n⌨️ You: ")
+            if user_input.lower() == 'exit':
+                break
+            elif user_input.lower() == 'voice':
+                input_mode = "voice"
+                continue
+            elif user_input.lower() == 'text':
+                input_mode = "text"
+                continue
+            elif user_input.lower() == 'stats':
+                print(calculate_latency_stats())
+                continue
+                
+        # Process the input through dialog manager
+        # Measure the time from EOS to response
+        if eos_timestamp is not None:
+            # Process the input
+            response = dialog_manager.process(user_input)
+            
+            # Record the response timestamp
+            response_timestamp = time.time()
+            
+            # Calculate and record latency
+            latency_ms = (response_timestamp - eos_timestamp) * 1000
+            latency_measurements.append(latency_ms)
+            
+            print(f"🤖 DR: {response}")
+            print(f"[⏱️] Response latency: {latency_ms:.2f} ms (EOS to response)")
+            
+            # Reset the timestamp
+            eos_timestamp = None
+        else:
+            # No EOS timestamp (likely text input)
+            response = dialog_manager.process(user_input)
+            print(f"🤖 DR: {response}")
+
+if __name__ == "__main__":
+    main()
