@@ -18,6 +18,7 @@ from fsm_checkin import CheckInFSM
 from fsm_facilities import FacilitiesFSM
 from fsm_information import InformationFSM
 from reference_data import DoctorDatabase, AppointmentDatabase
+from video_player import VideoPlayer
 
 # Configure logging
 logging.basicConfig(
@@ -272,6 +273,18 @@ def calculate_latency_stats():
             f"  Max: {max_latency:.2f} ms\n"
             f"  Total measurements: {len(latency_measurements)}")
 
+def extract_video_segments(response):
+    """Extract video segments from a response string"""
+    # Look for a pattern like [VIDEO: C2 → DR2 → C3]
+    import re
+    match = re.search(r'\[VIDEO: (.*?)\]', response)
+    if match:
+        segments_str = match.group(1)
+        # Split by the arrow and strip whitespace
+        segments = [s.strip() for s in segments_str.split('→')]
+        return segments
+    return None
+
 def main():
     """Main function for the voice-enabled Digital Receptionist"""
     global eos_timestamp, latency_measurements
@@ -279,14 +292,28 @@ def main():
     print("\n🏥 Voice-Enabled Digital Receptionist")
     print("Type 'text' to switch to text input mode")
     print("Type 'voice' to switch to voice input mode (default)")
+    print("Type 'vtext on' to show video segment IDs without playback")
+    print("Type 'video on' to enable video playback")
+    print("Type 'video off' to disable video mode completely")
     print("Type 'stats' to see latency statistics")
     print("Type 'exit' to quit\n")
     
     # Initialize dialog system
     dialog_manager = initialize_dialog_system()
+    # Enable video mode by default
+    dialog_manager.set_video_mode(True)
+    
+    # Initialize video player
+    video_player = VideoPlayer(video_dir="videos")
     
     # Default to voice input mode
     input_mode = "voice"
+    # Default to both video modes on
+    vtext_mode = True  # Show segment IDs
+    video_mode = True  # Actually play videos
+    
+    print("📹 Video mode is ON by default (showing segments and playing videos)")
+    print("   Type 'video off' to disable or 'vtext on' for text-only video segments")
     
     while True:
         if input_mode == "voice":
@@ -307,6 +334,24 @@ def main():
                 elif text_input.lower() == 'stats':
                     print(calculate_latency_stats())
                     continue
+                elif text_input.lower() == 'vtext on':
+                    dialog_manager.set_video_mode(True)
+                    vtext_mode = True
+                    video_mode = False
+                    print("🤖 DR: Video text mode activated. Responses will show video segments without playback.")
+                    continue
+                elif text_input.lower() == 'video on':
+                    dialog_manager.set_video_mode(True)
+                    vtext_mode = True
+                    video_mode = True
+                    print("🤖 DR: Video mode activated with playback.")
+                    continue
+                elif text_input.lower() == 'video off':
+                    dialog_manager.set_video_mode(False)
+                    vtext_mode = False
+                    video_mode = False
+                    print("🤖 DR: Video mode deactivated.")
+                    continue
                 else:
                     user_input = text_input
             
@@ -324,6 +369,24 @@ def main():
             elif user_input.lower() == 'stats':
                 print(calculate_latency_stats())
                 continue
+            elif user_input.lower() == 'vtext on':
+                dialog_manager.set_video_mode(True)
+                vtext_mode = True
+                video_mode = False
+                print("🤖 DR: Video text mode activated. Responses will show video segments without playback.")
+                continue
+            elif user_input.lower() == 'video on':
+                dialog_manager.set_video_mode(True)
+                vtext_mode = True
+                video_mode = True
+                print("🤖 DR: Video mode activated with playback.")
+                continue
+            elif user_input.lower() == 'video off':
+                dialog_manager.set_video_mode(False)
+                vtext_mode = False
+                video_mode = False
+                print("🤖 DR: Video mode deactivated.")
+                continue
                 
         # Process the input through dialog manager
         # Measure the time from EOS to response
@@ -338,15 +401,62 @@ def main():
             latency_ms = (response_timestamp - eos_timestamp) * 1000
             latency_measurements.append(latency_ms)
             
-            print(f"🤖 DR: {response}")
+            # Extract text and video segments
+            text_response = response
+            segments = None
+            
+            if "[VIDEO:" in response:
+                segments = extract_video_segments(response)
+                text_response = response.split("]", 1)[1].strip()
+            
+            # Display text response
+            print(f"🤖 DR: {text_response}")
             print(f"[⏱️] Response latency: {latency_ms:.2f} ms (EOS to response)")
+            
+            # Show video segments in vtext mode
+            if segments and vtext_mode:
+                print(f"[📹] Video segments: {' → '.join(segments)}")
+            
+            # Play videos if video mode is on
+            if segments and video_mode:
+                print("[🎬] Playing video segments...")
+                # Play the videos with the playlist-based VideoPlayer
+                success = video_player.play_segments(segments)
+                if success:
+                    print("[✓] Video playback started")
+                else:
+                    print("[❌] Error starting video playback")
             
             # Reset the timestamp
             eos_timestamp = None
         else:
             # No EOS timestamp (likely text input)
             response = dialog_manager.process(user_input)
-            print(f"🤖 DR: {response}")
+            
+            # Extract text and video segments
+            text_response = response
+            segments = None
+            
+            if "[VIDEO:" in response:
+                segments = extract_video_segments(response)
+                text_response = response.split("]", 1)[1].strip()
+            
+            # Display text response
+            print(f"🤖 DR: {text_response}")
+            
+            # Show video segments in vtext mode
+            if segments and vtext_mode:
+                print(f"[📹] Video segments: {' → '.join(segments)}")
+                
+            # Play videos if video mode is on
+            if segments and video_mode:
+                print("[🎬] Playing video segments...")
+                # Play the videos with the playlist-based VideoPlayer
+                success = video_player.play_segments(segments)
+                if success:
+                    print("[✓] Video playback started")
+                else:
+                    print("[❌] Error starting video playback")
 
 if __name__ == "__main__":
     main()

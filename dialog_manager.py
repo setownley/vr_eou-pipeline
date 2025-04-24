@@ -6,13 +6,14 @@ import logging
 import re
 
 class DialogManager:
-    def __init__(self, intent_classifier, doctor_db, appointment_db):
+    def __init__(self, intent_classifier, doctor_db, appointment_db, video_mode=False):
         self.classifier = intent_classifier
         self.doctor_db = doctor_db
         self.appointment_db = appointment_db
         self.active_fsm = None
         self.fsm_registry = {}
         self.context = ConversationContext()
+        self.video_mode = video_mode  # Flag to enable/disable video output
         
         # Set up logging
         self.logger = logging.getLogger("dialog_manager")
@@ -42,15 +43,23 @@ class DialogManager:
         
         # Check for nonsense input
         if self._is_nonsense_input(normalized_text):
-            return "I'm sorry, I didn't understand that. Could you please rephrase your question or request?"
+            response = {
+                "text": "I'm sorry, I didn't understand that. Could you please rephrase your question or request?",
+                "video_segments": ["E1"]
+            }
+            return self._format_output(response)
             
         # Check for unknown doctor names
         if 'doctor_name' in entities:
             doctor = self.doctor_db.get_doctor(entities['doctor_name'])
             if not doctor and (re.search(r'dr\.?\s+\w+', normalized_text.lower()) or 
                               'appointment' in normalized_text.lower()):
-                return "I'm sorry, I couldn't find that doctor in our system. Our doctors include: " + \
-                       ", ".join(self.doctor_db.get_all_doctors()) + ". Please try again with one of these doctors."
+                response = {
+                    "text": "I'm sorry, I couldn't find that doctor in our system. Our doctors include: " + 
+                           ", ".join(self.doctor_db.get_all_doctors()) + ". Please try again with one of these doctors.",
+                    "video_segments": ["D1"]
+                }
+                return self._format_output(response)
         
         # If we have an active FSM, continue with it
         if self.active_fsm and not self.active_fsm.is_complete():
@@ -71,7 +80,7 @@ class DialogManager:
                 if doctor:
                     self.active_fsm.slots['doctor_name'] = doctor
                     # At this point we want to recheck with new doctor
-                    return self.active_fsm.verify_and_complete()
+                    return self._format_output(self.active_fsm.verify_and_complete())
             
             # Allow interruption for high-confidence intents except Unclear
             if (confidence > 0.8 and intent != "Unclear" and 
@@ -86,7 +95,7 @@ class DialogManager:
                         self.context, self.doctor_db, self.appointment_db
                     )
                     self.context.update(original_text, intent, entities)
-                    return self.active_fsm.handle_intent(intent, normalized_text)
+                    return self._format_output(self.active_fsm.handle_intent(intent, normalized_text))
             
             # Continue with current FSM
             response = self.active_fsm.resume(normalized_text)
@@ -99,7 +108,7 @@ class DialogManager:
             if self.active_fsm.is_complete():
                 self.active_fsm = None
                 
-            return response
+            return self._format_output(response)
             
         # No active FSM, classify intent and start new flow
         intent, confidence, all_intents = self.classifier.predict(
@@ -114,7 +123,7 @@ class DialogManager:
         
         # Handle unclear intent
         if intent == "Unclear":
-            return self.handle_unclear_intent(normalized_text, all_intents)
+            return self._format_output(self.handle_unclear_intent(normalized_text, all_intents))
             
         # Clear doctor entity when starting new check-in flow
         if intent == "CheckIn":
@@ -132,10 +141,14 @@ class DialogManager:
             if 'patient_name' in self.context.slot_values:
                 self.active_fsm.slots['patient_name'] = self.context.slot_values['patient_name']
                 
-            return self.active_fsm.handle_intent(intent, normalized_text)
+            return self._format_output(self.active_fsm.handle_intent(intent, normalized_text))
             
         # Fallback for unregistered intents
-        return "I'm sorry, I'm not able to help with that right now. How else can I assist you today?"
+        response = {
+            "text": "I'm sorry, I'm not able to help with that right now. How else can I assist you today?",
+            "video_segments": ["E5"]
+        }
+        return self._format_output(response)
         
     def handle_unclear_intent(self, text, all_intents):
         """Handle cases where intent is unclear"""
@@ -153,12 +166,21 @@ class DialogManager:
             # If they're close, ask for clarification
             if top_conf - second_conf < 0.2:
                 if top_intent == "CheckIn" and second_intent == "Information":
-                    return "Are you here for an appointment, or did you need information about our services?"
+                    return {
+                        "text": "Are you here for an appointment, or did you need information about our services?",
+                        "video_segments": ["E2"]
+                    }
                 elif top_intent == "Greeting" and second_intent == "CheckIn":
-                    return "Hello! Are you here for an appointment today?"
+                    return {
+                        "text": "Hello! Are you here for an appointment today?",
+                        "video_segments": ["E3"]
+                    }
                     
         # Generic clarification
-        return "I'm not sure I understood. Could you please rephrase that?"
+        return {
+            "text": "I'm not sure I understood. Could you please rephrase that?",
+            "video_segments": ["E4"]
+        }
         
     def _is_nonsense_input(self, text):
         """Check if input appears to be nonsense"""
@@ -177,3 +199,24 @@ class DialogManager:
             return True
             
         return False
+    
+    def _format_output(self, response):
+        """Format the response based on video mode setting"""
+        # Handle both dictionary and string responses
+        if isinstance(response, str):
+            text = response
+            video_segments = []
+        else:
+            text = response.get("text", "")
+            video_segments = response.get("video_segments", [])
+        
+        # In video mode, format response to show video segments
+        if self.video_mode and video_segments:
+            segments_str = " → ".join(video_segments)
+            return f"[VIDEO: {segments_str}] {text}"
+        else:
+            return text
+            
+    def set_video_mode(self, enabled):
+        """Enable or disable video mode"""
+        self.video_mode = enabled
