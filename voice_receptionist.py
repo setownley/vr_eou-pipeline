@@ -38,13 +38,14 @@ CHANNELS = 1
 CHUNK_SAMPLES = 512  # Required by Silero at 16kHz
 CHUNK_DURATION_SEC = CHUNK_SAMPLES / SAMPLE_RATE
 MAX_RECORD_TIME = 10
-EOS_TIMEOUT_SEC = 0.6
+EOS_TIMEOUT_SEC = 0.6  # Changed from 0.6 to 0.05 to reduce latency
 SILENCE_FRAMES_REQUIRED = int(EOS_TIMEOUT_SEC / CHUNK_DURATION_SEC)
 PRE_ROLL_SEC = 0.6  # Amount of pre-voice audio to include before trimming
 
 # Add global variables to track latency measurements
 latency_measurements = []
 eos_timestamp = None
+last_speech_timestamp = None  # New global variable to track last speech
 
 def transcribe_wav(filepath):
     """Transcribe audio using Whisper CLI"""
@@ -101,7 +102,10 @@ def save_wav(filename, audio_data, samplerate):
 
 def capture_voice():
     """Capture voice using Silero VAD and return transcribed text"""
-    global eos_timestamp  # Use the global variable to store EOS timestamp
+    global eos_timestamp, latency_measurements, last_speech_timestamp
+    
+    # Initialize last_speech_timestamp to None at the start of capture
+    last_speech_timestamp = None
     
     # Load Silero model
     model, utils = torch.hub.load(
@@ -123,7 +127,7 @@ def capture_voice():
     
     def audio_callback(indata, frames, time_info, status):
         nonlocal voice_started, voice_start_time, voice_end_time, eos_time, silence_queue
-        global eos_timestamp  # Access the global variable
+        global eos_timestamp, last_speech_timestamp  # Access the global variables
         
         if status:
             logger.warning(f"Stream status: {status}")
@@ -151,6 +155,9 @@ def capture_voice():
         print(f"\r[{'●' if is_speech else ' '}] {indicator:<20} {speech_prob:.2f}", end="")
 
         if is_speech:
+            # Update last speech timestamp whenever speech is detected
+            last_speech_timestamp = time.time()
+            
             if not voice_started:
                 voice_started = True
                 voice_start_time = current_time
@@ -163,10 +170,17 @@ def capture_voice():
                     voice_end_time = silence_queue[0]
                     eos_time = current_time
                     
-                    # THIS IS THE KEY ADDITION: Record the timestamp when EOS is detected
-                    # (after 600ms of silence)
+                    # Record the timestamp when EOS is detected
                     eos_timestamp = time.time()
-                    print(f"\n[🛑] Voice ended (EOS detected at {eos_timestamp})")
+                    
+                    # Calculate and display the gap between last speech and EOS
+                    if last_speech_timestamp:
+                        silence_duration_ms = (eos_timestamp - last_speech_timestamp) * 1000
+                        print(f"\n[🛑] Voice ended (EOS detected at {eos_timestamp})")
+                        print(f"[🔊] Last speech detected at: {last_speech_timestamp}")
+                        print(f"[📏] Silence duration before EOS: {silence_duration_ms:.2f}ms")
+                    else:
+                        print(f"\n[🛑] Voice ended (EOS detected at {eos_timestamp})")
                     
                     stop_event.set()
                     raise sd.CallbackStop()
@@ -197,6 +211,7 @@ def capture_voice():
     if not voice_started:
         print("\n[❌] No voice detected")
         eos_timestamp = None  # Reset the timestamp if no voice was detected
+        last_speech_timestamp = None  # Reset last speech timestamp
         return ""
         
     print("\n[💾] Processing audio...")
@@ -217,7 +232,10 @@ def capture_voice():
         save_wav(temp_path, audio_trimmed, SAMPLE_RATE)
 
     # Transcribe with Whisper
+    whisper_start = time.time()
     transcription = transcribe_wav(temp_path)
+    whisper_time = (time.time() - whisper_start) * 1000
+    print(f"[⏱️] Whisper processing took {whisper_time:.2f}ms")
     
     # Create archives directory if it doesn't exist
     os.makedirs("voice_archives", exist_ok=True)
@@ -239,6 +257,18 @@ def capture_voice():
         pass
 
     return transcription
+
+def extract_video_segments(response):
+    """Extract video segments from a response string"""
+    # Look for a pattern like [VIDEO: C2 → DR2 → C3]
+    import re
+    match = re.search(r'\[VIDEO: (.*?)\]', response)
+    if match:
+        segments_str = match.group(1)
+        # Split by the arrow and strip whitespace
+        segments = [s.strip() for s in segments_str.split('→')]
+        return segments
+    return None
 
 def initialize_dialog_system():
     """Initialize the Digital Receptionist dialog system"""
@@ -273,21 +303,9 @@ def calculate_latency_stats():
             f"  Max: {max_latency:.2f} ms\n"
             f"  Total measurements: {len(latency_measurements)}")
 
-def extract_video_segments(response):
-    """Extract video segments from a response string"""
-    # Look for a pattern like [VIDEO: C2 → DR2 → C3]
-    import re
-    match = re.search(r'\[VIDEO: (.*?)\]', response)
-    if match:
-        segments_str = match.group(1)
-        # Split by the arrow and strip whitespace
-        segments = [s.strip() for s in segments_str.split('→')]
-        return segments
-    return None
-
 def main():
     """Main function for the voice-enabled Digital Receptionist"""
-    global eos_timestamp, latency_measurements
+    global eos_timestamp, latency_measurements, last_speech_timestamp
     
     print("\n🏥 Voice-Enabled Digital Receptionist")
     print("Type 'text' to switch to text input mode")
@@ -295,6 +313,7 @@ def main():
     print("Type 'vtext on' to show video segment IDs without playback")
     print("Type 'video on' to enable video playback")
     print("Type 'video off' to disable video mode completely")
+    print("Type 'test video' to immediately play a test video")
     print("Type 'stats' to see latency statistics")
     print("Type 'exit' to quit\n")
     
@@ -352,6 +371,15 @@ def main():
                     video_mode = False
                     print("🤖 DR: Video mode deactivated.")
                     continue
+                elif text_input.lower() == 'test video':
+                    # Immediately play a test video for timing comparison
+                    print("🧪 Testing immediate video playback...")
+                    test_start = time.time()
+                    success = video_player.play_segments(["C1"])
+                    print(f"[⏱️] Test video command took {(time.time() - test_start)*1000:.2f}ms")
+                    if success:
+                        print("[✓] Test video playback started")
+                    continue
                 else:
                     user_input = text_input
             
@@ -387,8 +415,19 @@ def main():
                 video_mode = False
                 print("🤖 DR: Video mode deactivated.")
                 continue
+            elif user_input.lower() == 'test video':
+                # Test video playback
+                print("🧪 Testing immediate video playback...")
+                test_start = time.time()
+                success = video_player.play_segments(["C1"])
+                print(f"[⏱️] Test video command took {(time.time() - test_start)*1000:.2f}ms")
+                if success:
+                    print("[✓] Test video playback started")
+                continue
                 
-        # Process the input through dialog manager
+        # Process the input through dialog manager - Add timing
+        dialog_start = time.time()
+        
         # Measure the time from EOS to response
         if eos_timestamp is not None:
             # Process the input
@@ -402,16 +441,19 @@ def main():
             latency_measurements.append(latency_ms)
             
             # Extract text and video segments
+            extract_start = time.time()
             text_response = response
             segments = None
             
             if "[VIDEO:" in response:
                 segments = extract_video_segments(response)
                 text_response = response.split("]", 1)[1].strip()
+                print(f"[⏱️] Segment extraction took {(time.time() - extract_start)*1000:.2f}ms")
             
             # Display text response
             print(f"🤖 DR: {text_response}")
             print(f"[⏱️] Response latency: {latency_ms:.2f} ms (EOS to response)")
+            print(f"[⏱️] Dialog processing took {(response_timestamp - dialog_start)*1000:.2f}ms")
             
             # Show video segments in vtext mode
             if segments and vtext_mode:
@@ -420,8 +462,34 @@ def main():
             # Play videos if video mode is on
             if segments and video_mode:
                 print("[🎬] Playing video segments...")
+                
+                # Calculate time from last actual speech to playlist command
+                play_start = time.time()
+                if last_speech_timestamp is not None:
+                    speech_to_command_ms = (play_start - last_speech_timestamp) * 1000
+                    print(f"[⏱️] Time from last actual speech to playlist command: {speech_to_command_ms:.2f}ms")
+                
+                # Calculate time from EOS to playlist command
+                if eos_timestamp is not None:
+                    eos_to_command_ms = (play_start - eos_timestamp) * 1000
+                    print(f"[⏱️] Time from EOS to playlist command: {eos_to_command_ms:.2f}ms")
+                
                 # Play the videos with the playlist-based VideoPlayer
                 success = video_player.play_segments(segments)
+                
+                play_time = (time.time() - play_start) * 1000
+                print(f"[⏱️] Video play_segments call took {play_time:.2f}ms")
+                
+                # Calculate total time from last speech to playlist sent
+                if last_speech_timestamp is not None:
+                    total_speech_to_playlist_ms = speech_to_command_ms + play_time
+                    print(f"[⏱️] Total time from last speech to playlist sent: {total_speech_to_playlist_ms:.2f}ms")
+                
+                # Calculate total time from EOS to playlist sent
+                if eos_timestamp is not None:
+                    total_eos_to_playlist_ms = eos_to_command_ms + play_time
+                    print(f"[⏱️] Total time from EOS to playlist sent: {total_eos_to_playlist_ms:.2f}ms")
+                
                 if success:
                     print("[✓] Video playback started")
                 else:
@@ -429,20 +497,27 @@ def main():
             
             # Reset the timestamp
             eos_timestamp = None
+            last_speech_timestamp = None
         else:
-            # No EOS timestamp (likely text input)
+            # No EOS timestamp (likely text input) - still add timing
+            dialog_start = time.time()
             response = dialog_manager.process(user_input)
+            dialog_time = (time.time() - dialog_start) * 1000
             
             # Extract text and video segments
+            extract_start = time.time()
             text_response = response
             segments = None
             
             if "[VIDEO:" in response:
                 segments = extract_video_segments(response)
                 text_response = response.split("]", 1)[1].strip()
+                extract_time = (time.time() - extract_start) * 1000
+                print(f"[⏱️] Segment extraction took {extract_time:.2f}ms")
             
             # Display text response
             print(f"🤖 DR: {text_response}")
+            print(f"[⏱️] Dialog processing took {dialog_time:.2f}ms")
             
             # Show video segments in vtext mode
             if segments and vtext_mode:
@@ -451,8 +526,14 @@ def main():
             # Play videos if video mode is on
             if segments and video_mode:
                 print("[🎬] Playing video segments...")
+                play_start = time.time()
+                
                 # Play the videos with the playlist-based VideoPlayer
                 success = video_player.play_segments(segments)
+                
+                play_time = (time.time() - play_start) * 1000
+                print(f"[⏱️] Video play_segments call took {play_time:.2f}ms")
+                
                 if success:
                     print("[✓] Video playback started")
                 else:

@@ -6,4 +6,6 @@ python -m venv .venv
 
 pip install -r requirements.txt
 
-python silero_streaming_test.py
+python voice_receptionist.py
+
+python -m http.server 8080
