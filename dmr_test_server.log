@@ -3808,3 +3808,1118 @@ websockets.exceptions.InvalidMessage: did not receive a valid HTTP request
 2025-04-30 06:27:19,248 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430062716506498'}
 2025-04-30 06:27:19,274 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430062716506498'}
 2025-04-30 06:27:22,277 [INFO] Connection removed: client-1
+2025-04-30 06:48:20,701 [INFO] Command interface started on port 50000
+2025-04-30 06:48:20,751 [INFO] server listening on 0.0.0.0:8765
+2025-04-30 06:48:20,751 [INFO] WebSocket server started on 0.0.0.0:8765
+2025-04-30 06:48:20,751 [INFO] Default playlist: ['T0815.mp4', 'T0830.mp4', 'T0845.mp4', 'T0900.mp4', 'T0915.mp4', 'T0930.mp4', 'T0945.mp4']
+2025-04-30 06:48:35,715 [INFO] connection open
+2025-04-30 06:48:35,716 [INFO] New connection established: client-1
+2025-04-30 06:48:35,718 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 06:48:35,718 [INFO] Player is ready, initializing with idle video
+2025-04-30 06:48:35,719 [INFO] Sent command: initialize with 0 videos
+2025-04-30 06:48:35,727 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430064835719446'}
+2025-04-30 06:48:43,604 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 06:48:55,875 [INFO] Sent buttIn command to client
+2025-04-30 06:48:55,884 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430064855873914'}
+2025-04-30 06:48:55,986 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064855873914'}
+2025-04-30 06:48:57,487 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064855873914'}
+2025-04-30 06:48:57,530 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064855873914'}
+2025-04-30 06:48:58,608 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064855873914'}
+2025-04-30 06:48:58,633 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430064855873914'}
+2025-04-30 06:48:59,938 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430064855873914'}
+2025-04-30 06:48:59,938 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430064855873914'}
+2025-04-30 06:48:59,953 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430064855873914'}
+2025-04-30 06:49:15,441 [INFO] Sent buttIn command to client
+2025-04-30 06:49:15,454 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430064915441301'}
+2025-04-30 06:49:15,497 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064915441301'}
+2025-04-30 06:49:17,070 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064915441301'}
+2025-04-30 06:49:17,114 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064915441301'}
+2025-04-30 06:49:18,188 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064915441301'}
+2025-04-30 06:49:18,213 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430064915441301'}
+2025-04-30 06:49:21,750 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430064915441301'}
+2025-04-30 06:49:21,750 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430064915441301'}
+2025-04-30 06:49:21,767 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430064915441301'}
+2025-04-30 06:49:23,150 [INFO] Sent buttIn command to client
+2025-04-30 06:49:23,161 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430064923148838'}
+2025-04-30 06:49:23,209 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064923148838'}
+2025-04-30 06:49:24,787 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064923148838'}
+2025-04-30 06:49:24,876 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064923148838'}
+2025-04-30 06:49:25,949 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064923148838'}
+2025-04-30 06:49:25,975 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430064923148838'}
+2025-04-30 06:49:29,508 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430064923148838'}
+2025-04-30 06:49:29,509 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430064923148838'}
+2025-04-30 06:49:29,525 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430064923148838'}
+2025-04-30 06:49:30,893 [INFO] Sent buttIn command to client
+2025-04-30 06:49:30,903 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430064930893507'}
+2025-04-30 06:49:30,955 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064930893507'}
+2025-04-30 06:49:32,528 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064930893507'}
+2025-04-30 06:49:32,573 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064930893507'}
+2025-04-30 06:49:33,648 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064930893507'}
+2025-04-30 06:49:33,679 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430064930893507'}
+2025-04-30 06:49:34,166 [INFO] Sent buttIn command to client
+2025-04-30 06:49:34,175 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430064934165245'}
+2025-04-30 06:49:34,220 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064934165245'}
+2025-04-30 06:49:35,787 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064934165245'}
+2025-04-30 06:49:35,833 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064934165245'}
+2025-04-30 06:49:36,907 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064934165245'}
+2025-04-30 06:49:36,964 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430064934165245'}
+2025-04-30 06:49:37,524 [INFO] Sent buttIn command to client
+2025-04-30 06:49:37,533 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430064937524072'}
+2025-04-30 06:49:37,595 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064937524072'}
+2025-04-30 06:49:39,169 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430064937524072'}
+2025-04-30 06:49:39,239 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064937524072'}
+2025-04-30 06:49:40,318 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430064937524072'}
+2025-04-30 06:49:40,364 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430064937524072'}
+2025-04-30 06:49:41,170 [INFO] Sent buttIn command to client
+2025-04-30 06:49:41,221 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430064941170728'}
+2025-04-30 06:49:47,118 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430064941170728'}
+2025-04-30 06:49:47,137 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430064941170728'}
+2025-04-30 06:53:12,226 [INFO] Connection removed: client-1
+2025-04-30 06:53:12,227 [INFO] Server stopped by user
+2025-04-30 06:53:34,707 [INFO] Command interface started on port 50000
+2025-04-30 06:53:34,721 [INFO] server listening on 0.0.0.0:8765
+2025-04-30 06:53:34,722 [INFO] WebSocket server started on 0.0.0.0:8765
+2025-04-30 06:53:34,723 [INFO] Default playlist: ['T0815.mp4', 'T0830.mp4', 'T0845.mp4', 'T0900.mp4', 'T0915.mp4', 'T0930.mp4', 'T0945.mp4']
+2025-04-30 06:53:35,975 [INFO] connection open
+2025-04-30 06:53:35,977 [INFO] New connection established: client-1
+2025-04-30 06:53:35,979 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 06:53:35,979 [INFO] Player is ready, initializing with idle video
+2025-04-30 06:53:35,979 [INFO] Sent command: initialize with 0 videos
+2025-04-30 06:53:35,991 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430065335979643'}
+2025-04-30 06:57:41,514 [INFO] Connection removed: client-1
+2025-04-30 06:57:41,516 [INFO] Server stopped by user
+2025-04-30 06:57:44,822 [INFO] Command interface started on port 50000
+2025-04-30 06:57:44,836 [INFO] server listening on 0.0.0.0:8765
+2025-04-30 06:57:44,837 [INFO] WebSocket server started on 0.0.0.0:8765
+2025-04-30 06:57:44,837 [INFO] Default playlist: ['T0815.mp4', 'T0830.mp4', 'T0845.mp4', 'T0900.mp4', 'T0915.mp4', 'T0930.mp4', 'T0945.mp4']
+2025-04-30 06:57:51,960 [INFO] connection open
+2025-04-30 06:57:51,960 [INFO] New connection established: client-1
+2025-04-30 06:57:51,963 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 06:57:51,963 [INFO] Player is ready, initializing with idle video
+2025-04-30 06:57:51,964 [INFO] Sent command: initialize with 0 videos
+2025-04-30 06:57:51,976 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430065751964032'}
+2025-04-30 06:57:52,431 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 06:58:07,854 [INFO] Sent buttIn command to client
+2025-04-30 06:58:07,873 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430065807853431'}
+2025-04-30 06:58:07,948 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430065807853431'}
+2025-04-30 06:58:09,428 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430065807853431'}
+2025-04-30 06:58:09,467 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430065807853431'}
+2025-04-30 06:58:10,547 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430065807853431'}
+2025-04-30 06:58:10,573 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430065807853431'}
+2025-04-30 06:58:11,846 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430065807853431'}
+2025-04-30 06:58:11,847 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430065807853431'}
+2025-04-30 06:58:11,863 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430065807853431'}
+2025-04-30 07:02:24,868 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 07:02:35,640 [INFO] Sent buttIn command to client
+2025-04-30 07:02:35,655 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430070235639078'}
+2025-04-30 07:02:35,701 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070235639078'}
+2025-04-30 07:02:37,187 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070235639078'}
+2025-04-30 07:02:37,247 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070235639078'}
+2025-04-30 07:02:38,326 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070235639078'}
+2025-04-30 07:02:38,354 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070235639078'}
+2025-04-30 07:02:39,631 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070235639078'}
+2025-04-30 07:02:39,632 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430070235639078'}
+2025-04-30 07:02:39,654 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430070235639078'}
+2025-04-30 07:02:52,342 [INFO] Sent buttIn command to client
+2025-04-30 07:02:52,367 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430070252342797'}
+2025-04-30 07:02:52,408 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070252342797'}
+2025-04-30 07:02:53,977 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070252342797'}
+2025-04-30 07:02:54,035 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070252342797'}
+2025-04-30 07:02:55,097 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070252342797'}
+2025-04-30 07:02:55,122 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070252342797'}
+2025-04-30 07:02:58,658 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070252342797'}
+2025-04-30 07:02:58,659 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430070252342797'}
+2025-04-30 07:02:58,685 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430070252342797'}
+2025-04-30 07:03:06,867 [INFO] Sent buttIn command to client
+2025-04-30 07:03:06,959 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:06,961 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:09,417 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:09,456 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:10,399 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:10,435 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:11,117 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:11,155 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:12,357 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:12,389 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:16,342 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:16,342 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:16,368 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430070306866250'}
+2025-04-30 07:03:31,740 [INFO] Sent buttIn command to client
+2025-04-30 07:03:31,802 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C13.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430070331739141'}
+2025-04-30 07:03:33,986 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C13.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430070331739141'}
+2025-04-30 07:03:34,007 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430070331739141'}
+2025-04-30 07:03:42,380 [INFO] Sent buttIn command to client
+2025-04-30 07:03:42,395 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430070342380320'}
+2025-04-30 07:03:42,435 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070342380320'}
+2025-04-30 07:03:43,897 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070342380320'}
+2025-04-30 07:03:44,030 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070342380320'}
+2025-04-30 07:03:45,097 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070342380320'}
+2025-04-30 07:03:45,127 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070342380320'}
+2025-04-30 07:03:46,400 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070342380320'}
+2025-04-30 07:03:46,401 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430070342380320'}
+2025-04-30 07:03:46,419 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430070342380320'}
+2025-04-30 07:05:39,717 [INFO] Connection removed: client-1
+2025-04-30 07:05:40,092 [INFO] connection open
+2025-04-30 07:05:40,093 [INFO] New connection established: client-1
+2025-04-30 07:05:40,095 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:05:40,096 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:05:40,096 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:05:40,100 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430070540096380'}
+2025-04-30 07:05:49,014 [INFO] Sent buttIn command to client
+2025-04-30 07:05:49,023 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:05:49,025 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:05:49,040 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:05:49,055 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:05:49,072 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:05:50,088 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:05:51,102 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:05:52,119 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:05:53,135 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:05:54,154 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430070549014598'}
+2025-04-30 07:06:03,202 [INFO] Sent buttIn command to client
+2025-04-30 07:06:03,216 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430070603201125'}
+2025-04-30 07:06:03,310 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070603201125'}
+2025-04-30 07:06:04,859 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070603201125'}
+2025-04-30 07:06:04,905 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070603201125'}
+2025-04-30 07:06:05,980 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070603201125'}
+2025-04-30 07:06:06,005 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070603201125'}
+2025-04-30 07:06:09,539 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070603201125'}
+2025-04-30 07:06:09,539 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430070603201125'}
+2025-04-30 07:06:09,557 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430070603201125'}
+2025-04-30 07:06:42,490 [INFO] Connection removed: client-1
+2025-04-30 07:06:42,814 [INFO] connection open
+2025-04-30 07:06:42,815 [INFO] New connection established: client-1
+2025-04-30 07:06:42,821 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:06:42,822 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:06:42,822 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:06:42,825 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430070642822373'}
+2025-04-30 07:07:03,697 [INFO] Sent buttIn command to client
+2025-04-30 07:07:03,704 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430070703697486'}
+2025-04-30 07:07:03,749 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070703697486'}
+2025-04-30 07:07:05,371 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070703697486'}
+2025-04-30 07:07:05,425 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070703697486'}
+2025-04-30 07:07:06,492 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070703697486'}
+2025-04-30 07:07:06,517 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070703697486'}
+2025-04-30 07:07:10,052 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070703697486'}
+2025-04-30 07:07:10,052 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430070703697486'}
+2025-04-30 07:07:10,074 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430070703697486'}
+2025-04-30 07:07:26,719 [INFO] Connection removed: client-1
+2025-04-30 07:07:27,045 [INFO] connection open
+2025-04-30 07:07:27,047 [INFO] New connection established: client-1
+2025-04-30 07:07:27,049 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:07:27,049 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:07:27,049 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:07:27,053 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430070727049742'}
+2025-04-30 07:07:28,633 [INFO] Connection removed: client-1
+2025-04-30 07:07:28,951 [INFO] connection open
+2025-04-30 07:07:28,951 [INFO] New connection established: client-1
+2025-04-30 07:07:28,952 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:07:28,953 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:07:28,953 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:07:28,956 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430070728953099'}
+2025-04-30 07:07:41,611 [INFO] Sent buttIn command to client
+2025-04-30 07:07:41,621 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430070741611501'}
+2025-04-30 07:07:41,753 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070741611501'}
+2025-04-30 07:07:43,348 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430070741611501'}
+2025-04-30 07:07:43,394 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070741611501'}
+2025-04-30 07:07:44,467 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430070741611501'}
+2025-04-30 07:07:44,489 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070741611501'}
+2025-04-30 07:07:48,030 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430070741611501'}
+2025-04-30 07:07:48,031 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430070741611501'}
+2025-04-30 07:07:48,048 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430070741611501'}
+2025-04-30 07:12:30,238 [INFO] Sent buttIn command to client
+2025-04-30 07:12:30,365 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430071230238280'}
+2025-04-30 07:12:30,366 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430071230238280'}
+2025-04-30 07:12:31,878 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430071230238280'}
+2025-04-30 07:12:31,949 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430071230238280'}
+2025-04-30 07:12:32,998 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430071230238280'}
+2025-04-30 07:12:33,045 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430071230238280'}
+2025-04-30 07:12:36,340 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430071230238280'}
+2025-04-30 07:12:36,341 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430071230238280'}
+2025-04-30 07:12:36,359 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430071230238280'}
+2025-04-30 07:30:30,049 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 07:30:40,975 [INFO] Sent buttIn command to client
+2025-04-30 07:30:40,985 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430073040975920'}
+2025-04-30 07:30:41,011 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073040975920'}
+2025-04-30 07:30:42,517 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073040975920'}
+2025-04-30 07:30:42,655 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073040975920'}
+2025-04-30 07:30:43,698 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073040975920'}
+2025-04-30 07:30:43,722 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073040975920'}
+2025-04-30 07:30:45,006 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073040975920'}
+2025-04-30 07:30:45,006 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430073040975920'}
+2025-04-30 07:30:45,021 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073040975920'}
+2025-04-30 07:31:10,736 [INFO] Connection removed: client-1
+2025-04-30 07:31:11,068 [INFO] connection open
+2025-04-30 07:31:11,070 [INFO] New connection established: client-1
+2025-04-30 07:31:11,071 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:31:11,071 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:31:11,072 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:31:11,076 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430073111072118'}
+2025-04-30 07:31:18,216 [INFO] Connection removed: client-1
+2025-04-30 07:31:18,545 [INFO] connection open
+2025-04-30 07:31:18,546 [INFO] New connection established: client-1
+2025-04-30 07:31:18,548 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:31:18,548 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:31:18,548 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:31:18,553 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430073118548155'}
+2025-04-30 07:31:20,332 [INFO] Connection removed: client-1
+2025-04-30 07:31:20,664 [INFO] connection open
+2025-04-30 07:31:20,665 [INFO] New connection established: client-1
+2025-04-30 07:31:20,666 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:31:20,667 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:31:20,667 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:31:20,674 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430073120667740'}
+2025-04-30 07:31:21,633 [INFO] Connection removed: client-1
+2025-04-30 07:31:21,965 [INFO] connection open
+2025-04-30 07:31:21,966 [INFO] New connection established: client-1
+2025-04-30 07:31:21,967 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:31:21,967 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:31:21,967 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:31:21,972 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430073121967148'}
+2025-04-30 07:31:24,567 [INFO] Connection removed: client-1
+2025-04-30 07:31:24,886 [INFO] connection open
+2025-04-30 07:31:24,888 [INFO] New connection established: client-1
+2025-04-30 07:31:24,889 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:31:24,889 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:31:24,889 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:31:24,894 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430073124889673'}
+2025-04-30 07:31:25,712 [INFO] Connection removed: client-1
+2025-04-30 07:31:26,030 [INFO] connection open
+2025-04-30 07:31:26,030 [INFO] New connection established: client-1
+2025-04-30 07:31:26,031 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:31:26,031 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:31:26,032 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:31:26,034 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430073126032701'}
+2025-04-30 07:31:41,682 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 07:31:52,661 [INFO] Sent buttIn command to client
+2025-04-30 07:31:52,673 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430073152661339'}
+2025-04-30 07:31:52,722 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073152661339'}
+2025-04-30 07:31:54,260 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073152661339'}
+2025-04-30 07:31:54,330 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073152661339'}
+2025-04-30 07:31:55,385 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073152661339'}
+2025-04-30 07:31:55,409 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073152661339'}
+2025-04-30 07:31:56,684 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073152661339'}
+2025-04-30 07:31:56,685 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430073152661339'}
+2025-04-30 07:31:56,703 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073152661339'}
+2025-04-30 07:32:32,951 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 07:32:37,579 [INFO] Connection removed: client-1
+2025-04-30 07:32:42,721 [INFO] connection open
+2025-04-30 07:32:42,721 [INFO] New connection established: client-1
+2025-04-30 07:32:42,723 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:32:42,724 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:32:42,724 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:32:42,731 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430073242724736'}
+2025-04-30 07:33:20,772 [INFO] Connection removed: client-1
+2025-04-30 07:33:21,090 [INFO] connection open
+2025-04-30 07:33:21,091 [INFO] New connection established: client-1
+2025-04-30 07:33:21,092 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:33:21,092 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:33:21,092 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:33:21,097 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250430073321092887'}
+2025-04-30 07:33:36,677 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 07:33:47,830 [INFO] Sent buttIn command to client
+2025-04-30 07:33:47,846 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430073347830888'}
+2025-04-30 07:33:47,924 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073347830888'}
+2025-04-30 07:33:49,437 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073347830888'}
+2025-04-30 07:33:49,477 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073347830888'}
+2025-04-30 07:33:50,542 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073347830888'}
+2025-04-30 07:33:50,568 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073347830888'}
+2025-04-30 07:33:51,855 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073347830888'}
+2025-04-30 07:33:51,857 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430073347830888'}
+2025-04-30 07:33:51,876 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073347830888'}
+2025-04-30 07:34:11,556 [INFO] Sent buttIn command to client
+2025-04-30 07:34:11,570 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430073411556234'}
+2025-04-30 07:34:11,608 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073411556234'}
+2025-04-30 07:34:13,117 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073411556234'}
+2025-04-30 07:34:13,163 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073411556234'}
+2025-04-30 07:34:14,216 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073411556234'}
+2025-04-30 07:34:14,268 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073411556234'}
+2025-04-30 07:34:17,578 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073411556234'}
+2025-04-30 07:34:17,579 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430073411556234'}
+2025-04-30 07:34:17,599 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073411556234'}
+2025-04-30 07:34:18,943 [INFO] Sent buttIn command to client
+2025-04-30 07:34:18,991 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430073418942437'}
+2025-04-30 07:34:24,889 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430073418942437'}
+2025-04-30 07:34:24,906 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073418942437'}
+2025-04-30 07:34:26,210 [INFO] Sent buttIn command to client
+2025-04-30 07:34:26,252 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430073426210208'}
+2025-04-30 07:34:30,099 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430073426210208'}
+2025-04-30 07:34:30,116 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073426210208'}
+2025-04-30 07:34:31,391 [INFO] Sent buttIn command to client
+2025-04-30 07:34:31,444 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/D1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430073431390092'}
+2025-04-30 07:34:37,168 [INFO] Sent buttIn command to client
+2025-04-30 07:34:37,211 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/D1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430073437168773'}
+2025-04-30 07:34:46,939 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/D1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430073437168773'}
+2025-04-30 07:34:46,962 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073437168773'}
+2025-04-30 07:35:53,167 [INFO] Sent buttIn command to client
+2025-04-30 07:35:53,190 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430073553167363'}
+2025-04-30 07:35:53,242 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073553167363'}
+2025-04-30 07:35:54,745 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073553167363'}
+2025-04-30 07:35:54,787 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073553167363'}
+2025-04-30 07:35:55,849 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073553167363'}
+2025-04-30 07:35:55,876 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073553167363'}
+2025-04-30 07:35:59,187 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073553167363'}
+2025-04-30 07:35:59,187 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430073553167363'}
+2025-04-30 07:35:59,204 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073553167363'}
+2025-04-30 07:36:05,330 [INFO] Sent buttIn command to client
+2025-04-30 07:36:05,366 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430073605330516'}
+2025-04-30 07:36:11,270 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430073605330516'}
+2025-04-30 07:36:11,295 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073605330516'}
+2025-04-30 07:36:29,392 [INFO] Sent buttIn command to client
+2025-04-30 07:36:29,405 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430073629391065'}
+2025-04-30 07:36:29,467 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073629391065'}
+2025-04-30 07:36:30,936 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073629391065'}
+2025-04-30 07:36:30,992 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073629391065'}
+2025-04-30 07:36:32,036 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073629391065'}
+2025-04-30 07:36:32,065 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073629391065'}
+2025-04-30 07:36:33,357 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073629391065'}
+2025-04-30 07:36:33,358 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430073629391065'}
+2025-04-30 07:36:33,373 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073629391065'}
+2025-04-30 07:36:36,723 [INFO] Sent buttIn command to client
+2025-04-30 07:36:36,737 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430073636722721'}
+2025-04-30 07:36:36,775 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073636722721'}
+2025-04-30 07:36:38,276 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073636722721'}
+2025-04-30 07:36:38,326 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073636722721'}
+2025-04-30 07:36:39,375 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073636722721'}
+2025-04-30 07:36:39,402 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073636722721'}
+2025-04-30 07:36:42,717 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073636722721'}
+2025-04-30 07:36:42,717 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430073636722721'}
+2025-04-30 07:36:42,736 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073636722721'}
+2025-04-30 07:37:53,094 [INFO] Sent buttIn command to client
+2025-04-30 07:37:53,110 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430073753094967'}
+2025-04-30 07:37:53,152 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073753094967'}
+2025-04-30 07:37:54,655 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430073753094967'}
+2025-04-30 07:37:54,698 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073753094967'}
+2025-04-30 07:37:55,755 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430073753094967'}
+2025-04-30 07:37:55,785 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073753094967'}
+2025-04-30 07:37:59,096 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430073753094967'}
+2025-04-30 07:37:59,097 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430073753094967'}
+2025-04-30 07:37:59,114 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430073753094967'}
+2025-04-30 07:46:00,709 [INFO] Sent buttIn command to client
+2025-04-30 07:46:00,729 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430074600709834'}
+2025-04-30 07:46:00,754 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074600709834'}
+2025-04-30 07:46:02,286 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074600709834'}
+2025-04-30 07:46:02,330 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074600709834'}
+2025-04-30 07:46:03,385 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074600709834'}
+2025-04-30 07:46:03,412 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074600709834'}
+2025-04-30 07:46:06,726 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074600709834'}
+2025-04-30 07:46:06,727 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430074600709834'}
+2025-04-30 07:46:06,745 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430074600709834'}
+2025-04-30 07:46:13,721 [INFO] Sent buttIn command to client
+2025-04-30 07:46:13,767 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430074613721743'}
+2025-04-30 07:46:19,673 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250430074613721743'}
+2025-04-30 07:46:19,691 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430074613721743'}
+2025-04-30 07:46:26,931 [INFO] Sent buttIn command to client
+2025-04-30 07:46:26,948 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430074626931514'}
+2025-04-30 07:46:27,003 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074626931514'}
+2025-04-30 07:46:28,486 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074626931514'}
+2025-04-30 07:46:28,560 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074626931514'}
+2025-04-30 07:46:29,605 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074626931514'}
+2025-04-30 07:46:29,649 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074626931514'}
+2025-04-30 07:46:30,930 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074626931514'}
+2025-04-30 07:46:30,930 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430074626931514'}
+2025-04-30 07:46:30,947 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430074626931514'}
+2025-04-30 07:46:39,836 [INFO] Sent buttIn command to client
+2025-04-30 07:46:39,854 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430074639835842'}
+2025-04-30 07:46:39,902 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074639835842'}
+2025-04-30 07:46:41,406 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074639835842'}
+2025-04-30 07:46:41,454 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074639835842'}
+2025-04-30 07:46:42,506 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074639835842'}
+2025-04-30 07:46:42,533 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074639835842'}
+2025-04-30 07:46:45,848 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074639835842'}
+2025-04-30 07:46:45,850 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430074639835842'}
+2025-04-30 07:46:45,871 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430074639835842'}
+2025-04-30 07:47:15,295 [INFO] Connection removed: client-1
+2025-04-30 07:47:21,951 [INFO] connection open
+2025-04-30 07:47:21,951 [INFO] New connection established: client-1
+2025-04-30 07:47:21,952 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-04-30 07:47:21,952 [INFO] Player is ready, initializing with idle video
+2025-04-30 07:47:21,953 [INFO] Sent command: initialize with 0 videos
+2025-04-30 07:47:24,320 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Failed to load video: 4 - MEDIA_ELEMENT_ERROR: Format error'}, 'id': 'init-20250430074721952634'}
+2025-04-30 07:47:29,544 [INFO] Sent buttIn command to client
+2025-04-30 07:47:29,556 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:29,597 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:31,151 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:31,180 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:32,491 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:32,514 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:35,901 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:35,901 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:38,271 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:41,621 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:44,979 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:46,431 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 07:47:48,324 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:51,682 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:55,052 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:57,139 [INFO] Sent buttIn command to client
+2025-04-30 07:47:57,148 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430074757139597'}
+2025-04-30 07:47:57,157 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430074729544747'}
+2025-04-30 07:47:57,183 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074757139597'}
+2025-04-30 07:48:10,298 [INFO] Sent buttIn command to client
+2025-04-30 07:48:10,310 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:10,345 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:11,904 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:11,949 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:13,256 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:13,281 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:16,655 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:16,656 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:19,022 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:22,378 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:25,734 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:29,083 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:32,454 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:35,828 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:36,018 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 07:48:39,192 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:42,550 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:45,895 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:47,058 [INFO] Sent buttIn command to client
+2025-04-30 07:48:47,069 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430074847058692'}
+2025-04-30 07:48:47,078 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250430074810297757'}
+2025-04-30 07:48:47,117 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074847058692'}
+2025-04-30 07:48:56,817 [INFO] Sent buttIn command to client
+2025-04-30 07:48:56,837 [INFO] Received event from client-1: {'event': 'sequenceStarted', 'data': {'total': 3}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:48:56,876 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:48:58,404 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:48:58,451 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:48:59,741 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:48:59,771 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:03,168 [INFO] Received event from client-1: {'event': 'videoEnded', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:03,169 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:05,533 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:08,894 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:12,259 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:15,617 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:18,989 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:22,330 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:25,668 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:29,022 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:32,396 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:35,741 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:39,089 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:42,440 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:45,797 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:49,146 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:52,496 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:55,852 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:49:59,219 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:50:02,587 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:50:05,935 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:50:09,312 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:50:12,679 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': 'Idle video load failed'}, 'id': 'buttIn-20250430074856817527'}
+2025-04-30 07:50:14,851 [INFO] Connection removed: client-1
+2025-04-30 07:50:14,852 [INFO] Server stopped by user
+2025-04-30 07:51:43,383 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 08:06:50,353 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 08:14:01,632 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 12:09:35,401 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 12:10:38,407 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 12:11:55,566 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 12:14:44,159 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-04-30 12:17:11,225 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 09:53:58,792 [INFO] Command interface started on port 50000
+2025-05-01 09:53:59,175 [INFO] server listening on 0.0.0.0:8765
+2025-05-01 09:53:59,186 [INFO] WebSocket server started on 0.0.0.0:8765
+2025-05-01 09:53:59,187 [INFO] Default playlist: ['T0815.mp4', 'T0830.mp4', 'T0845.mp4', 'T0900.mp4', 'T0915.mp4', 'T0930.mp4', 'T0945.mp4']
+2025-05-01 09:54:19,235 [INFO] connection open
+2025-05-01 09:54:19,235 [INFO] New connection established: client-1
+2025-05-01 09:54:19,246 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 09:54:19,246 [INFO] Player is ready, initializing with idle video
+2025-05-01 09:54:19,246 [INFO] Sent command: initialize with 0 videos
+2025-05-01 09:54:19,257 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501095419246227'}
+2025-05-01 09:54:34,905 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 09:54:47,635 [INFO] Sent buttIn command to client
+2025-05-01 09:54:47,717 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501095447635204'}
+2025-05-01 09:55:09,495 [INFO] Sent buttIn command to client
+2025-05-01 09:55:09,541 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501095509494748'}
+2025-05-01 09:55:29,167 [INFO] Sent buttIn command to client
+2025-05-01 09:55:29,224 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501095529167480'}
+2025-05-01 10:05:35,207 [INFO] Connection removed: client-1
+2025-05-01 10:05:35,533 [INFO] connection open
+2025-05-01 10:05:35,533 [INFO] New connection established: client-1
+2025-05-01 10:05:35,533 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 10:05:35,533 [INFO] Player is ready, initializing with idle video
+2025-05-01 10:05:35,533 [INFO] Sent command: initialize with 0 videos
+2025-05-01 10:05:35,539 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501100535533345'}
+2025-05-01 10:05:46,405 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 10:05:57,041 [INFO] Sent buttIn command to client
+2025-05-01 10:05:57,179 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501100557041875'}
+2025-05-01 10:05:58,831 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501100557041875'}
+2025-05-01 10:05:59,907 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501100557041875'}
+2025-05-01 10:06:01,171 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501100557041875'}
+2025-05-01 10:06:01,187 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501100557041875'}
+2025-05-01 10:06:05,751 [INFO] Sent buttIn command to client
+2025-05-01 10:06:05,821 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501100605751216'}
+2025-05-01 10:06:07,371 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501100605751216'}
+2025-05-01 10:06:08,447 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501100605751216'}
+2025-05-01 10:06:11,753 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501100605751216'}
+2025-05-01 10:06:11,775 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501100605751216'}
+2025-05-01 10:06:15,515 [INFO] Sent buttIn command to client
+2025-05-01 10:06:15,586 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501100615515982'}
+2025-05-01 10:06:18,149 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501100615515982'}
+2025-05-01 10:06:19,109 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501100615515982'}
+2025-05-01 10:06:19,830 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501100615515982'}
+2025-05-01 10:06:21,069 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501100615515982'}
+2025-05-01 10:06:25,013 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501100615515982'}
+2025-05-01 10:06:25,032 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501100615515982'}
+2025-05-01 10:09:53,591 [INFO] Connection removed: client-1
+2025-05-01 10:09:53,910 [INFO] connection open
+2025-05-01 10:09:53,910 [INFO] New connection established: client-1
+2025-05-01 10:09:53,910 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 10:09:53,910 [INFO] Player is ready, initializing with idle video
+2025-05-01 10:09:53,910 [INFO] Sent command: initialize with 0 videos
+2025-05-01 10:09:53,917 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501100953910718'}
+2025-05-01 10:10:09,010 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 10:10:20,190 [INFO] Sent buttIn command to client
+2025-05-01 10:10:20,263 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501101020190254'}
+2025-05-01 10:10:22,125 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501101020190254'}
+2025-05-01 10:10:23,200 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501101020190254'}
+2025-05-01 10:10:24,478 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501101020190254'}
+2025-05-01 10:10:24,517 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501101020190254'}
+2025-05-01 10:10:27,460 [INFO] Sent buttIn command to client
+2025-05-01 10:10:27,532 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501101027459284'}
+2025-05-01 10:10:29,081 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501101027459284'}
+2025-05-01 10:10:30,170 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501101027459284'}
+2025-05-01 10:10:33,084 [INFO] Sent buttIn command to client
+2025-05-01 10:10:33,129 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501101033084686'}
+2025-05-01 10:10:39,094 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501101033084686'}
+2025-05-01 10:10:44,541 [INFO] Sent buttIn command to client
+2025-05-01 10:10:44,587 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501101044541701'}
+2025-05-01 10:10:46,093 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501101044541701'}
+2025-05-01 10:10:47,171 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501101044541701'}
+2025-05-01 10:10:48,438 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501101044541701'}
+2025-05-01 10:10:48,474 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501101044541701'}
+2025-05-01 10:10:50,866 [INFO] Sent buttIn command to client
+2025-05-01 10:10:50,939 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501101050864995'}
+2025-05-01 10:10:52,491 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501101050864995'}
+2025-05-01 10:10:53,572 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501101050864995'}
+2025-05-01 10:10:56,877 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501101050864995'}
+2025-05-01 10:10:56,916 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501101050864995'}
+2025-05-01 10:12:58,456 [INFO] Sent buttIn command to client
+2025-05-01 10:12:58,869 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501101258456784'}
+2025-05-01 10:13:05,086 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501101258456784'}
+2025-05-01 11:35:59,435 [INFO] Connection removed: client-1
+2025-05-01 11:35:59,601 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 11:35:59,761 [INFO] connection open
+2025-05-01 11:35:59,761 [INFO] New connection established: client-1
+2025-05-01 11:35:59,761 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 11:35:59,761 [INFO] Player is ready, initializing with idle video
+2025-05-01 11:35:59,761 [INFO] Sent command: initialize with 0 videos
+2025-05-01 11:35:59,768 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501113559761217'}
+2025-05-01 11:36:11,129 [INFO] Sent buttIn command to client
+2025-05-01 11:36:11,138 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:11,142 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:11,148 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:11,149 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:12,157 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:13,161 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:14,167 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:15,175 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:16,181 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:17,196 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:18,200 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:18,378 [INFO] Sent buttIn command to client
+2025-05-01 11:36:18,387 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113618377964'}
+2025-05-01 11:36:18,389 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113618377964'}
+2025-05-01 11:36:18,391 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113618377964'}
+2025-05-01 11:36:18,394 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113618377964'}
+2025-05-01 11:36:19,208 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:19,397 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113618377964'}
+2025-05-01 11:36:20,215 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:20,402 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113618377964'}
+2025-05-01 11:36:21,232 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:21,406 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113618377964'}
+2025-05-01 11:36:22,238 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:22,411 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113618377964'}
+2025-05-01 11:36:23,280 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113611128689'}
+2025-05-01 11:36:43,801 [INFO] Connection removed: client-1
+2025-05-01 11:36:43,801 [INFO] Server stopped by user
+2025-05-01 11:37:25,224 [INFO] Command interface started on port 50000
+2025-05-01 11:37:25,255 [INFO] server listening on 0.0.0.0:8765
+2025-05-01 11:37:25,255 [INFO] WebSocket server started on 0.0.0.0:8765
+2025-05-01 11:37:25,255 [INFO] Default playlist: ['T0815.mp4', 'T0830.mp4', 'T0845.mp4', 'T0900.mp4', 'T0915.mp4', 'T0930.mp4', 'T0945.mp4']
+2025-05-01 11:37:31,148 [INFO] connection open
+2025-05-01 11:37:31,148 [INFO] New connection established: client-1
+2025-05-01 11:37:31,148 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 11:37:31,148 [INFO] Player is ready, initializing with idle video
+2025-05-01 11:37:31,148 [INFO] Sent command: initialize with 0 videos
+2025-05-01 11:37:31,156 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501113731148817'}
+2025-05-01 11:37:51,724 [INFO] Sent buttIn command to client
+2025-05-01 11:37:51,796 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501113751724327'}
+2025-05-01 11:37:53,402 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501113751724327'}
+2025-05-01 11:37:54,486 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501113751724327'}
+2025-05-01 11:37:57,792 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501113751724327'}
+2025-05-01 11:37:57,828 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113751724327'}
+2025-05-01 11:37:58,561 [INFO] Sent buttIn command to client
+2025-05-01 11:37:58,610 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501113758561692'}
+2025-05-01 11:38:04,529 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113758561692'}
+2025-05-01 11:38:05,260 [INFO] Sent buttIn command to client
+2025-05-01 11:38:05,333 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501113805260521'}
+2025-05-01 11:38:09,834 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113805260521'}
+2025-05-01 11:38:10,576 [INFO] Sent buttIn command to client
+2025-05-01 11:38:10,639 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/D1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501113810576769'}
+2025-05-01 11:38:20,396 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113810576769'}
+2025-05-01 11:38:36,833 [INFO] Sent buttIn command to client
+2025-05-01 11:38:36,911 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501113836833369'}
+2025-05-01 11:38:38,440 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501113836833369'}
+2025-05-01 11:38:39,547 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501113836833369'}
+2025-05-01 11:38:42,864 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501113836833369'}
+2025-05-01 11:38:42,905 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113836833369'}
+2025-05-01 11:38:45,862 [INFO] Sent buttIn command to client
+2025-05-01 11:38:45,933 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501113845861881'}
+2025-05-01 11:38:47,478 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501113845861881'}
+2025-05-01 11:38:48,437 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501113845861881'}
+2025-05-01 11:38:51,743 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501113845861881'}
+2025-05-01 11:38:51,784 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113845861881'}
+2025-05-01 11:38:54,829 [INFO] Sent buttIn command to client
+2025-05-01 11:38:54,877 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501113854829216'}
+2025-05-01 11:39:00,801 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113854829216'}
+2025-05-01 11:39:04,591 [INFO] Sent buttIn command to client
+2025-05-01 11:39:04,669 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501113904591677'}
+2025-05-01 11:39:06,189 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501113904591677'}
+2025-05-01 11:39:07,297 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501113904591677'}
+2025-05-01 11:39:08,576 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501113904591677'}
+2025-05-01 11:39:08,623 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113904591677'}
+2025-05-01 11:39:11,286 [INFO] Sent buttIn command to client
+2025-05-01 11:39:11,353 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501113911286360'}
+2025-05-01 11:39:12,941 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501113911286360'}
+2025-05-01 11:39:14,026 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501113911286360'}
+2025-05-01 11:39:17,334 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501113911286360'}
+2025-05-01 11:39:17,375 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113911286360'}
+2025-05-01 11:39:22,694 [INFO] Sent buttIn command to client
+2025-05-01 11:39:22,767 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501113922694122'}
+2025-05-01 11:39:25,360 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501113922694122'}
+2025-05-01 11:39:26,329 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501113922694122'}
+2025-05-01 11:39:27,049 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501113922694122'}
+2025-05-01 11:39:28,289 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501113922694122'}
+2025-05-01 11:39:32,232 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501113922694122'}
+2025-05-01 11:39:32,277 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113922694122'}
+2025-05-01 11:39:38,154 [INFO] Connection removed: client-1
+2025-05-01 11:39:38,478 [INFO] connection open
+2025-05-01 11:39:38,478 [INFO] New connection established: client-1
+2025-05-01 11:39:38,478 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 11:39:38,478 [INFO] Player is ready, initializing with idle video
+2025-05-01 11:39:38,478 [INFO] Sent command: initialize with 0 videos
+2025-05-01 11:39:38,481 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501113938478467'}
+2025-05-01 11:39:43,601 [INFO] Sent buttIn command to client
+2025-05-01 11:39:43,644 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:43,647 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:44,653 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:45,656 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:46,659 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:47,664 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:48,670 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:49,683 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:50,170 [INFO] Sent buttIn command to client
+2025-05-01 11:39:50,179 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113950169244'}
+2025-05-01 11:39:50,184 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113950169244'}
+2025-05-01 11:39:50,185 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113950169244'}
+2025-05-01 11:39:50,188 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113950169244'}
+2025-05-01 11:39:50,688 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:51,194 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113950169244'}
+2025-05-01 11:39:51,693 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:52,198 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113950169244'}
+2025-05-01 11:39:52,696 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501113943601834'}
+2025-05-01 11:39:53,238 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113950169244'}
+2025-05-01 11:39:57,265 [INFO] Sent buttIn command to client
+2025-05-01 11:39:57,339 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501113957264339'}
+2025-05-01 11:39:58,917 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501113957264339'}
+2025-05-01 11:40:00,005 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501113957264339'}
+2025-05-01 11:40:03,313 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501113957264339'}
+2025-05-01 11:40:03,355 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501113957264339'}
+2025-05-01 11:40:05,229 [INFO] Sent buttIn command to client
+2025-05-01 11:40:05,266 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C10.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501114005229021'}
+2025-05-01 11:40:11,189 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114005229021'}
+2025-05-01 11:40:15,301 [INFO] Sent buttIn command to client
+2025-05-01 11:40:15,346 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501114015301419'}
+2025-05-01 11:40:16,848 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501114015301419'}
+2025-05-01 11:40:17,925 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501114015301419'}
+2025-05-01 11:40:19,193 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114015301419'}
+2025-05-01 11:40:19,228 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114015301419'}
+2025-05-01 11:40:22,028 [INFO] Sent buttIn command to client
+2025-05-01 11:40:22,101 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501114022027267'}
+2025-05-01 11:40:23,653 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501114022027267'}
+2025-05-01 11:40:24,746 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501114022027267'}
+2025-05-01 11:40:28,051 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114022027267'}
+2025-05-01 11:40:28,088 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114022027267'}
+2025-05-01 11:40:44,953 [INFO] Sent buttIn command to client
+2025-05-01 11:40:45,029 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501114044953791'}
+2025-05-01 11:40:47,597 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501114044953791'}
+2025-05-01 11:40:48,569 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501114044953791'}
+2025-05-01 11:40:49,288 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501114044953791'}
+2025-05-01 11:40:50,527 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501114044953791'}
+2025-05-01 11:40:54,468 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114044953791'}
+2025-05-01 11:40:54,511 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114044953791'}
+2025-05-01 11:40:58,011 [INFO] Sent buttIn command to client
+2025-05-01 11:40:58,056 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C13.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501114058011402'}
+2025-05-01 11:41:00,309 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114058011402'}
+2025-05-01 11:41:03,428 [INFO] Sent buttIn command to client
+2025-05-01 11:41:03,467 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501114103428259'}
+2025-05-01 11:41:07,949 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114103428259'}
+2025-05-01 11:41:15,156 [INFO] Sent buttIn command to client
+2025-05-01 11:41:15,232 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501114115156488'}
+2025-05-01 11:41:17,823 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501114115156488'}
+2025-05-01 11:41:18,789 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501114115156488'}
+2025-05-01 11:41:19,509 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501114115156488'}
+2025-05-01 11:41:20,747 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501114115156488'}
+2025-05-01 11:41:24,691 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114115156488'}
+2025-05-01 11:41:24,735 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114115156488'}
+2025-05-01 11:41:28,241 [INFO] Sent buttIn command to client
+2025-05-01 11:41:28,311 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C13.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501114128239818'}
+2025-05-01 11:41:30,549 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114128239818'}
+2025-05-01 11:41:33,941 [INFO] Sent buttIn command to client
+2025-05-01 11:41:34,013 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501114133936510'}
+2025-05-01 11:41:35,550 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501114133936510'}
+2025-05-01 11:41:36,626 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501114133936510'}
+2025-05-01 11:41:37,906 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114133936510'}
+2025-05-01 11:41:37,941 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114133936510'}
+2025-05-01 11:41:41,447 [INFO] Sent buttIn command to client
+2025-05-01 11:41:41,520 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501114141447812'}
+2025-05-01 11:41:43,099 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501114141447812'}
+2025-05-01 11:41:44,189 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501114141447812'}
+2025-05-01 11:41:47,494 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114141447812'}
+2025-05-01 11:41:47,532 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114141447812'}
+2025-05-01 11:41:50,622 [INFO] Sent buttIn command to client
+2025-05-01 11:41:50,696 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501114150622066'}
+2025-05-01 11:41:52,281 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501114150622066'}
+2025-05-01 11:41:53,247 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501114150622066'}
+2025-05-01 11:41:56,553 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114150622066'}
+2025-05-01 11:41:56,590 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114150622066'}
+2025-05-01 11:44:44,533 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 11:44:55,745 [INFO] Sent buttIn command to client
+2025-05-01 11:44:55,820 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501114455745430'}
+2025-05-01 11:44:57,340 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501114455745430'}
+2025-05-01 11:44:58,417 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501114455745430'}
+2025-05-01 11:44:59,683 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114455745430'}
+2025-05-01 11:44:59,718 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114455745430'}
+2025-05-01 11:45:02,859 [INFO] Sent buttIn command to client
+2025-05-01 11:45:02,901 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501114502859241'}
+2025-05-01 11:45:04,470 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501114502859241'}
+2025-05-01 11:45:05,556 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501114502859241'}
+2025-05-01 11:45:08,863 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114502859241'}
+2025-05-01 11:45:08,900 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114502859241'}
+2025-05-01 11:45:11,748 [INFO] Sent buttIn command to client
+2025-05-01 11:45:11,790 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501114511747351'}
+2025-05-01 11:45:14,361 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501114511747351'}
+2025-05-01 11:45:15,318 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501114511747351'}
+2025-05-01 11:45:16,042 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501114511747351'}
+2025-05-01 11:45:17,278 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501114511747351'}
+2025-05-01 11:45:21,223 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114511747351'}
+2025-05-01 11:45:21,258 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114511747351'}
+2025-05-01 11:46:38,034 [INFO] Sent buttIn command to client
+2025-05-01 11:46:38,127 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/E1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501114638033472'}
+2025-05-01 11:46:43,937 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114638033472'}
+2025-05-01 11:46:48,672 [INFO] Sent buttIn command to client
+2025-05-01 11:46:48,719 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C13.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501114648672226'}
+2025-05-01 11:46:50,975 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114648672226'}
+2025-05-01 11:46:54,426 [INFO] Sent buttIn command to client
+2025-05-01 11:46:54,501 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501114654426712'}
+2025-05-01 11:46:56,034 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501114654426712'}
+2025-05-01 11:46:57,112 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501114654426712'}
+2025-05-01 11:46:58,386 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114654426712'}
+2025-05-01 11:46:58,423 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114654426712'}
+2025-05-01 11:47:00,595 [INFO] Sent buttIn command to client
+2025-05-01 11:47:00,673 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501114700594516'}
+2025-05-01 11:47:02,216 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501114700594516'}
+2025-05-01 11:47:03,292 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501114700594516'}
+2025-05-01 11:47:06,600 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114700594516'}
+2025-05-01 11:47:06,671 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114700594516'}
+2025-05-01 11:47:09,498 [INFO] Sent buttIn command to client
+2025-05-01 11:47:09,575 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501114709498742'}
+2025-05-01 11:47:12,137 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501114709498742'}
+2025-05-01 11:47:13,095 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501114709498742'}
+2025-05-01 11:47:13,815 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501114709498742'}
+2025-05-01 11:47:15,053 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501114709498742'}
+2025-05-01 11:47:18,998 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501114709498742'}
+2025-05-01 11:47:19,041 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501114709498742'}
+2025-05-01 13:45:17,485 [INFO] Connection removed: client-1
+2025-05-01 13:45:17,824 [INFO] connection open
+2025-05-01 13:45:17,824 [INFO] New connection established: client-1
+2025-05-01 13:45:17,825 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 13:45:17,825 [INFO] Player is ready, initializing with idle video
+2025-05-01 13:45:17,826 [INFO] Sent command: initialize with 0 videos
+2025-05-01 13:45:17,868 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501134517825080'}
+2025-05-01 13:45:39,273 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 13:45:55,239 [INFO] Sent buttIn command to client
+2025-05-01 13:45:55,346 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501134555238682'}
+2025-05-01 13:45:55,402 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501134555238682'}
+2025-05-01 13:45:55,461 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501134555238682'}
+2025-05-01 13:45:55,498 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501134555238682'}
+2025-05-01 13:45:56,542 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501134555238682'}
+2025-05-01 13:45:57,586 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501134555238682'}
+2025-05-01 13:45:58,627 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501134555238682'}
+2025-05-01 13:45:59,701 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501134555238682'}
+2025-05-01 13:47:33,918 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 13:48:03,122 [INFO] Connection removed: client-1
+2025-05-01 13:48:03,458 [INFO] connection open
+2025-05-01 13:48:03,458 [INFO] New connection established: client-1
+2025-05-01 13:48:03,459 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 13:48:03,459 [INFO] Player is ready, initializing with idle video
+2025-05-01 13:48:03,460 [INFO] Sent command: initialize with 0 videos
+2025-05-01 13:48:03,498 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501134803459565'}
+2025-05-01 13:48:46,193 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 13:48:57,474 [INFO] Sent buttIn command to client
+2025-05-01 13:48:57,567 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501134857474623'}
+2025-05-01 13:48:59,135 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501134857474623'}
+2025-05-01 13:49:00,262 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501134857474623'}
+2025-05-01 13:49:01,557 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501134857474623'}
+2025-05-01 13:49:01,631 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501134857474623'}
+2025-05-01 13:49:04,510 [INFO] Sent buttIn command to client
+2025-05-01 13:49:04,621 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501134904510119'}
+2025-05-01 13:49:06,284 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501134904510119'}
+2025-05-01 13:49:07,431 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501134904510119'}
+2025-05-01 13:49:10,956 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501134904510119'}
+2025-05-01 13:49:11,056 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501134904510119'}
+2025-05-01 13:49:14,224 [INFO] Sent buttIn command to client
+2025-05-01 13:49:14,302 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501134914224873'}
+2025-05-01 13:49:16,917 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501134914224873'}
+2025-05-01 13:49:17,955 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501134914224873'}
+2025-05-01 13:49:18,576 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501134914224873'}
+2025-05-01 13:49:20,087 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501134914224873'}
+2025-05-01 13:49:23,956 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501134914224873'}
+2025-05-01 13:49:24,031 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501134914224873'}
+2025-05-01 13:54:26,006 [INFO] Connection removed: client-1
+2025-05-01 13:54:26,342 [INFO] connection open
+2025-05-01 13:54:26,342 [INFO] New connection established: client-1
+2025-05-01 13:54:26,343 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 13:54:26,344 [INFO] Player is ready, initializing with idle video
+2025-05-01 13:54:26,344 [INFO] Sent command: initialize with 0 videos
+2025-05-01 13:54:26,387 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501135426344120'}
+2025-05-01 13:54:41,889 [INFO] Sent buttIn command to client
+2025-05-01 13:54:41,982 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501135441888743'}
+2025-05-01 13:54:42,016 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501135441888743'}
+2025-05-01 13:54:43,062 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501135441888743'}
+2025-05-01 13:54:44,112 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501135441888743'}
+2025-05-01 13:54:45,155 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501135441888743'}
+2025-05-01 13:54:46,225 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135441888743'}
+2025-05-01 13:54:59,119 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 13:55:14,620 [INFO] Sent buttIn command to client
+2025-05-01 13:55:14,729 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501135514620927'}
+2025-05-01 13:55:16,311 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501135514620927'}
+2025-05-01 13:55:17,379 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501135514620927'}
+2025-05-01 13:55:18,599 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501135514620927'}
+2025-05-01 13:55:18,677 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135514620927'}
+2025-05-01 13:55:25,084 [INFO] Sent buttIn command to client
+2025-05-01 13:55:25,186 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501135525084045'}
+2025-05-01 13:55:26,824 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501135525084045'}
+2025-05-01 13:55:27,910 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501135525084045'}
+2025-05-01 13:55:31,458 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501135525084045'}
+2025-05-01 13:55:31,534 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135525084045'}
+2025-05-01 13:55:34,901 [INFO] Sent buttIn command to client
+2025-05-01 13:55:34,992 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501135534901621'}
+2025-05-01 13:55:37,656 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501135534901621'}
+2025-05-01 13:55:38,666 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501135534901621'}
+2025-05-01 13:55:39,428 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501135534901621'}
+2025-05-01 13:55:40,727 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501135534901621'}
+2025-05-01 13:55:44,979 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501135534901621'}
+2025-05-01 13:55:45,070 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135534901621'}
+2025-05-01 13:55:54,871 [INFO] Sent buttIn command to client
+2025-05-01 13:55:54,957 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C11.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135554870179'}
+2025-05-01 13:56:00,561 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135554870179'}
+2025-05-01 13:56:03,350 [INFO] Sent buttIn command to client
+2025-05-01 13:56:03,435 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F3.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135603350959'}
+2025-05-01 13:56:09,096 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135603350959'}
+2025-05-01 13:56:28,039 [INFO] Sent buttIn command to client
+2025-05-01 13:56:28,128 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F7.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135628039666'}
+2025-05-01 13:56:31,085 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135628039666'}
+2025-05-01 13:56:34,934 [INFO] Sent buttIn command to client
+2025-05-01 13:56:35,021 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135634934296'}
+2025-05-01 13:56:39,338 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135634934296'}
+2025-05-01 13:57:05,181 [INFO] Sent buttIn command to client
+2025-05-01 13:57:05,256 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F7.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135705181009'}
+2025-05-01 13:57:08,219 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135705181009'}
+2025-05-01 13:57:37,640 [INFO] Sent buttIn command to client
+2025-05-01 13:57:37,732 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501135737640916'}
+2025-05-01 13:57:39,318 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501135737640916'}
+2025-05-01 13:57:40,356 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501135737640916'}
+2025-05-01 13:57:41,558 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501135737640916'}
+2025-05-01 13:57:41,653 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135737640916'}
+2025-05-01 13:57:44,987 [INFO] Sent buttIn command to client
+2025-05-01 13:57:45,081 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501135744986774'}
+2025-05-01 13:57:47,759 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501135744986774'}
+2025-05-01 13:57:48,787 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501135744986774'}
+2025-05-01 13:57:49,541 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501135744986774'}
+2025-05-01 13:57:50,839 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501135744986774'}
+2025-05-01 13:57:55,102 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501135744986774'}
+2025-05-01 13:57:55,189 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135744986774'}
+2025-05-01 13:58:01,736 [INFO] Sent buttIn command to client
+2025-05-01 13:58:01,815 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C12.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135801734957'}
+2025-05-01 13:58:06,594 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135801734957'}
+2025-05-01 13:58:11,856 [INFO] Sent buttIn command to client
+2025-05-01 13:58:11,932 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135811856752'}
+2025-05-01 13:58:16,228 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135811856752'}
+2025-05-01 13:58:20,211 [INFO] Sent buttIn command to client
+2025-05-01 13:58:20,280 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F7.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135820211272'}
+2025-05-01 13:58:23,237 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135820211272'}
+2025-05-01 13:58:26,691 [INFO] Sent buttIn command to client
+2025-05-01 13:58:26,761 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135826690685'}
+2025-05-01 13:58:31,047 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135826690685'}
+2025-05-01 13:58:35,849 [INFO] Sent buttIn command to client
+2025-05-01 13:58:35,937 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F7.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135835849872'}
+2025-05-01 13:58:38,873 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135835849872'}
+2025-05-01 13:58:41,844 [INFO] Sent buttIn command to client
+2025-05-01 13:58:41,914 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135841843801'}
+2025-05-01 13:58:46,220 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135841843801'}
+2025-05-01 13:58:50,046 [INFO] Sent buttIn command to client
+2025-05-01 13:58:50,131 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F7.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135850045858'}
+2025-05-01 13:58:53,085 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135850045858'}
+2025-05-01 13:58:56,540 [INFO] Sent buttIn command to client
+2025-05-01 13:58:56,627 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135856539765'}
+2025-05-01 13:59:00,911 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135856539765'}
+2025-05-01 13:59:04,229 [INFO] Sent buttIn command to client
+2025-05-01 13:59:04,320 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F7.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135904229937'}
+2025-05-01 13:59:07,276 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135904229937'}
+2025-05-01 13:59:10,113 [INFO] Sent buttIn command to client
+2025-05-01 13:59:10,180 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135910113884'}
+2025-05-01 13:59:14,497 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135910113884'}
+2025-05-01 13:59:18,096 [INFO] Sent buttIn command to client
+2025-05-01 13:59:18,167 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F7.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501135918095165'}
+2025-05-01 13:59:21,096 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501135918095165'}
+2025-05-01 14:00:40,137 [INFO] Sent buttIn command to client
+2025-05-01 14:00:40,225 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/E4.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501140040136512'}
+2025-05-01 14:00:43,350 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501140040136512'}
+2025-05-01 14:07:20,345 [INFO] Sent buttIn command to client
+2025-05-01 14:07:20,423 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501140720345348'}
+2025-05-01 14:07:21,945 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501140720345348'}
+2025-05-01 14:07:22,982 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501140720345348'}
+2025-05-01 14:07:24,187 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501140720345348'}
+2025-05-01 14:07:24,222 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501140720345348'}
+2025-05-01 14:07:27,525 [INFO] Sent buttIn command to client
+2025-05-01 14:07:27,599 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501140727525189'}
+2025-05-01 14:07:29,170 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501140727525189'}
+2025-05-01 14:07:30,222 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501140727525189'}
+2025-05-01 14:07:33,768 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501140727525189'}
+2025-05-01 14:07:33,806 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501140727525189'}
+2025-05-01 14:07:39,144 [INFO] Sent buttIn command to client
+2025-05-01 14:07:39,219 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501140739144215'}
+2025-05-01 14:07:41,852 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501140739144215'}
+2025-05-01 14:07:42,846 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501140739144215'}
+2025-05-01 14:07:43,563 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501140739144215'}
+2025-05-01 14:07:44,822 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501140739144215'}
+2025-05-01 14:07:49,068 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501140739144215'}
+2025-05-01 14:07:49,110 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501140739144215'}
+2025-05-01 14:07:56,789 [INFO] Sent buttIn command to client
+2025-05-01 14:07:56,833 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C13.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501140756789554'}
+2025-05-01 14:07:59,215 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501140756789554'}
+2025-05-01 14:08:02,922 [INFO] Sent buttIn command to client
+2025-05-01 14:08:02,965 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501140802922223'}
+2025-05-01 14:08:07,214 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501140802922223'}
+2025-05-01 14:16:44,296 [INFO] Connection removed: client-1
+2025-05-01 14:16:44,641 [INFO] connection open
+2025-05-01 14:16:44,642 [INFO] New connection established: client-1
+2025-05-01 14:16:44,643 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 14:16:44,643 [INFO] Player is ready, initializing with idle video
+2025-05-01 14:16:44,643 [INFO] Sent command: initialize with 0 videos
+2025-05-01 14:16:44,704 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501141644643047'}
+2025-05-01 14:16:59,777 [ERROR] Server error: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+2025-05-01 14:17:11,654 [INFO] Sent buttIn command to client
+2025-05-01 14:17:11,752 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501141711653450'}
+2025-05-01 14:17:13,326 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501141711653450'}
+2025-05-01 14:17:14,389 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501141711653450'}
+2025-05-01 14:17:15,591 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501141711653450'}
+2025-05-01 14:17:15,658 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501141711653450'}
+2025-05-01 14:17:19,766 [INFO] Sent buttIn command to client
+2025-05-01 14:17:19,856 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501141719766585'}
+2025-05-01 14:17:21,466 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501141719766585'}
+2025-05-01 14:17:22,535 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501141719766585'}
+2025-05-01 14:17:26,091 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501141719766585'}
+2025-05-01 14:17:26,168 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501141719766585'}
+2025-05-01 14:17:48,967 [INFO] Connection removed: client-1
+2025-05-01 14:17:49,313 [INFO] connection open
+2025-05-01 14:17:49,313 [INFO] New connection established: client-1
+2025-05-01 14:17:49,314 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 14:17:49,314 [INFO] Player is ready, initializing with idle video
+2025-05-01 14:17:49,315 [INFO] Sent command: initialize with 0 videos
+2025-05-01 14:17:49,355 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501141749315444'}
+2025-05-01 14:17:59,493 [INFO] Sent buttIn command to client
+2025-05-01 14:17:59,588 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501141759492404'}
+2025-05-01 14:18:01,186 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501141759492404'}
+2025-05-01 14:18:02,256 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501141759492404'}
+2025-05-01 14:18:05,817 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501141759492404'}
+2025-05-01 14:18:05,899 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501141759492404'}
+2025-05-01 14:18:09,515 [INFO] Sent buttIn command to client
+2025-05-01 14:18:09,603 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501141809515696'}
+2025-05-01 14:18:12,293 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501141809515696'}
+2025-05-01 14:18:13,304 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501141809515696'}
+2025-05-01 14:18:14,068 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501141809515696'}
+2025-05-01 14:18:15,363 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501141809515696'}
+2025-05-01 14:18:19,616 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501141809515696'}
+2025-05-01 14:18:19,691 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501141809515696'}
+2025-05-01 14:33:24,643 [INFO] Connection removed: client-1
+2025-05-01 14:33:24,986 [INFO] connection open
+2025-05-01 14:33:24,986 [INFO] New connection established: client-1
+2025-05-01 14:33:24,987 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 14:33:24,987 [INFO] Player is ready, initializing with idle video
+2025-05-01 14:33:24,987 [INFO] Sent command: initialize with 0 videos
+2025-05-01 14:33:25,025 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501143324987390'}
+2025-05-01 14:33:43,797 [INFO] Sent buttIn command to client
+2025-05-01 14:33:43,857 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501143343797386'}
+2025-05-01 14:33:43,891 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501143343797386'}
+2025-05-01 14:33:44,928 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501143343797386'}
+2025-05-01 14:33:45,984 [INFO] Received event from client-1: {'event': 'error', 'data': {'error': "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"}, 'id': 'buttIn-20250501143343797386'}
+2025-05-01 14:33:47,041 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501143343797386'}
+2025-05-01 14:33:50,952 [INFO] Connection removed: client-1
+2025-05-01 14:33:51,285 [INFO] connection open
+2025-05-01 14:33:51,286 [INFO] New connection established: client-1
+2025-05-01 14:33:51,286 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 14:33:51,286 [INFO] Player is ready, initializing with idle video
+2025-05-01 14:33:51,286 [INFO] Sent command: initialize with 0 videos
+2025-05-01 14:33:51,330 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501143351286183'}
+2025-05-01 14:34:02,603 [INFO] Sent buttIn command to client
+2025-05-01 14:34:02,676 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501143402602122'}
+2025-05-01 14:34:04,237 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501143402602122'}
+2025-05-01 14:34:05,302 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501143402602122'}
+2025-05-01 14:34:06,520 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501143402602122'}
+2025-05-01 14:34:06,570 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501143402602122'}
+2025-05-01 14:34:10,881 [INFO] Sent buttIn command to client
+2025-05-01 14:34:10,971 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501143410881804'}
+2025-05-01 14:34:12,564 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501143410881804'}
+2025-05-01 14:34:13,642 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501143410881804'}
+2025-05-01 14:34:17,200 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501143410881804'}
+2025-05-01 14:34:17,254 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501143410881804'}
+2025-05-01 14:34:27,772 [INFO] Sent buttIn command to client
+2025-05-01 14:34:27,913 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501143427772590'}
+2025-05-01 14:34:30,581 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501143427772590'}
+2025-05-01 14:34:31,598 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501143427772590'}
+2025-05-01 14:34:32,359 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501143427772590'}
+2025-05-01 14:34:33,654 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501143427772590'}
+2025-05-01 14:34:37,910 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501143427772590'}
+2025-05-01 14:34:37,953 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501143427772590'}
+2025-05-01 14:40:58,219 [INFO] Connection removed: client-1
+2025-05-01 14:40:58,547 [INFO] connection open
+2025-05-01 14:40:58,548 [INFO] New connection established: client-1
+2025-05-01 14:40:58,549 [INFO] Received event from client-1: {'event': 'playerReady'}
+2025-05-01 14:40:58,549 [INFO] Player is ready, initializing with idle video
+2025-05-01 14:40:58,549 [INFO] Sent command: initialize with 0 videos
+2025-05-01 14:40:58,591 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'init-20250501144058549316'}
+2025-05-01 14:41:13,301 [INFO] Sent buttIn command to client
+2025-05-01 14:41:13,386 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C13.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501144113301907'}
+2025-05-01 14:41:15,807 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501144113301907'}
+2025-05-01 14:41:19,498 [INFO] Sent buttIn command to client
+2025-05-01 14:41:19,591 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C2.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501144119498357'}
+2025-05-01 14:41:21,174 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501144119498357'}
+2025-05-01 14:41:22,242 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C3.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501144119498357'}
+2025-05-01 14:41:23,459 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501144119498357'}
+2025-05-01 14:41:23,539 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501144119498357'}
+2025-05-01 14:41:26,912 [INFO] Sent buttIn command to client
+2025-05-01 14:41:26,987 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C8.mp4', 'index': 0, 'total': 3}, 'id': 'buttIn-20250501144126912372'}
+2025-05-01 14:41:28,601 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR2.mp4', 'index': 1, 'total': 3}, 'id': 'buttIn-20250501144126912372'}
+2025-05-01 14:41:29,682 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C9.mp4', 'index': 2, 'total': 3}, 'id': 'buttIn-20250501144126912372'}
+2025-05-01 14:41:33,239 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501144126912372'}
+2025-05-01 14:41:33,328 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501144126912372'}
+2025-05-01 14:41:37,571 [INFO] Sent buttIn command to client
+2025-05-01 14:41:37,648 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C5.mp4', 'index': 0, 'total': 5}, 'id': 'buttIn-20250501144137571853'}
+2025-05-01 14:41:40,322 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/DR4.mp4', 'index': 1, 'total': 5}, 'id': 'buttIn-20250501144137571853'}
+2025-05-01 14:41:41,356 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C6.mp4', 'index': 2, 'total': 5}, 'id': 'buttIn-20250501144137571853'}
+2025-05-01 14:41:42,111 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/T1415.mp4', 'index': 3, 'total': 5}, 'id': 'buttIn-20250501144137571853'}
+2025-05-01 14:41:43,403 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C7.mp4', 'index': 4, 'total': 5}, 'id': 'buttIn-20250501144137571853'}
+2025-05-01 14:41:47,662 [INFO] Received event from client-1: {'event': 'sequenceEnded', 'data': {}, 'id': 'buttIn-20250501144137571853'}
+2025-05-01 14:41:47,737 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501144137571853'}
+2025-05-01 14:41:56,516 [INFO] Sent buttIn command to client
+2025-05-01 14:41:56,592 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/C13.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501144156514786'}
+2025-05-01 14:41:58,995 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501144156514786'}
+2025-05-01 14:42:02,984 [INFO] Sent buttIn command to client
+2025-05-01 14:42:03,070 [INFO] Received event from client-1: {'event': 'videoStarted', 'data': {'video': 'videos/F1.mp4', 'index': 0, 'total': 1}, 'id': 'buttIn-20250501144202984527'}
+2025-05-01 14:42:07,358 [INFO] Received event from client-1: {'event': 'returnedToIdle', 'data': {}, 'id': 'buttIn-20250501144202984527'}

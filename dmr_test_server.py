@@ -201,6 +201,8 @@ async def send_interruption(websocket):
     logger.info(f"Sending interruption with {interruption_video}")
     await send_command(websocket, command)
 
+# Find this function in dmr_test_server.py and fix the error:
+
 async def initialize_player(websocket):
     """Initialize the player with the idle video."""
     command = {

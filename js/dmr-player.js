@@ -1,34 +1,34 @@
+ // dmr-player.js  ──────────────────────────────────────────
 /**
- * js/dmr-player.js - Core dual-video player implementation
- * 
- * Digital Medical Receptionist Player
+ * Core dual-video player for Digital Medical Receptionist
  * Implements dual-video approach for seamless transitions
+ * Cross-fade duration between clips (ms)
  */
+const DEFAULT_CROSSFADE_MS = 0;   // ← make it yours
+
 class DMRPlayer {
-    /**
-     * Create the player instance
-     * @param {HTMLElement} container - DOM element to contain the player
-     */
-    constructor(container) {
+	/**
+	* @param {HTMLElement} container
+	* @param {number} [crossfadeMs=DEFAULT_CROSSFADE_MS] – fade length
+	*/
+	constructor(container, crossfadeMs = DEFAULT_CROSSFADE_MS) {
+		this.crossfadeMs = crossfadeMs;
         // Create two video elements
         this.videoA = document.createElement('video');
         this.videoB = document.createElement('video');
         
         // Configure both videos
-        [this.videoA, this.videoB].forEach(video => {
-            video.style.position = 'absolute';
-            video.style.width = '100%';
-            video.style.height = '100%';
-            video.style.opacity = '0';
-            // No transition for immediate switching
-            video.playsInline = true;
-            
-            // Force hardware acceleration
-            video.style.transform = 'translateZ(0)';
-            video.style.willChange = 'opacity';
-            
-            container.appendChild(video);
-        });
+        [ this.videoA, this.videoB ].forEach(video => {
+		  video.style.position   = 'absolute';
+		  video.style.width      = '100%';
+		  video.style.height     = '100%';
+		  video.style.opacity    = '0';
+		  video.style.transition = `opacity ${this.crossfadeMs}ms linear`; // ★ NEW
+		  video.playsInline      = true;
+		  video.style.transform  = 'translateZ(0)';   // GPU layer
+		  video.style.willChange = 'opacity';
+		  container.appendChild(video);
+		});
         
         // Track which video is currently active/visible
         this.activeVideo = this.videoA;
@@ -229,315 +229,90 @@ class DMRPlayer {
      * @param {string[]} videoList - List of video paths to play
      * @param {string} commandId - Unique ID for this command
      */
-    async playVideoImmediate(videoList, commandId) {
-        console.log(`[IMMEDIATE] Starting immediate video playback: ${videoList[0]}`);
-        console.log(`[IMMEDIATE] Active video before: src=${this.activeVideo.src.split('/').pop()}, muted=${this.activeVideo.muted}, readyState=${this.activeVideo.readyState}, paused=${this.activeVideo.paused}`);
-        console.log(`[IMMEDIATE] Inactive video before: src=${this.inactiveVideo.src.split('/').pop()}, muted=${this.inactiveVideo.muted}, readyState=${this.inactiveVideo.readyState}, paused=${this.inactiveVideo.paused}`);
-        
-        // Clear any queued content
-        this.videoQueue = [];
-        
-        // Minimal fix: If there's an active sequence that's different from this one, log that we're interrupting it
-        if (this.activeSequenceId && this.activeSequenceId !== commandId) {
-            console.log(`[IMMEDIATE] Interrupting previous sequence: ${this.activeSequenceId} with new sequence: ${commandId}`);
-        }
-        
-        // Minimal fix: Update active sequence ID
-        this.activeSequenceId = commandId;
-        
-        // Immediately mute current video to stop sound
-        console.log(`[IMMEDIATE] Muting active video (was: ${this.activeVideo.muted})`);
-        this.activeVideo.muted = true;
-        
-        // Update state
-        this.currentState = 'playing';
-        this.currentCommandId = commandId;
-        
-        // First video in sequence
-        const firstVideo = videoList[0];
-        const remainingVideos = videoList.slice(1);
-        
-        try {
-            // Prepare inactive video
-            console.log(`[IMMEDIATE] Setting inactive video src to: ${firstVideo}`);
-            this.inactiveVideo.src = firstVideo;
-            this.inactiveVideo.loop = false;
-            this.inactiveVideo.muted = false;
-            console.log(`[IMMEDIATE] Inactive video muted state: ${this.inactiveVideo.muted}`);
-            
-            // Preload the next videos if there are more in sequence
-            if (remainingVideos.length > 0) {
-                this.preloadNextVideoInBackground(remainingVideos[0]);
-            }
-            
-            // Wait for complete loading - ensure readyState 4
-            await new Promise((resolve, reject) => {
-                const checkReadyState = () => {
-                    if (this.inactiveVideo.readyState >= 4) {
-                        // HAVE_ENOUGH_DATA
-                        console.log(`[IMMEDIATE] Video fully loaded, readyState=${this.inactiveVideo.readyState}`);
-                        resolve();
-                    } else if (this.inactiveVideo.error) {
-                        reject(new Error(`Video load error: ${this.inactiveVideo.error.message || 'Unknown error'}`));
-                    } else {
-                        // Poll until ready
-                        console.log(`[IMMEDIATE] Waiting for video to load more data, current readyState=${this.inactiveVideo.readyState}`);
-                        setTimeout(checkReadyState, 50); // Check more frequently
-                    }
-                };
-                
-                // Start checking
-                this.inactiveVideo.addEventListener('canplaythrough', resolve, { once: true });
-                this.inactiveVideo.addEventListener('error', () => reject(new Error('Video load failed')), { once: true });
-                
-                // Also poll in case events don't fire
-                checkReadyState();
-            });
-            
-            // Preload with play-pause-reset technique
-            console.log(`[IMMEDIATE] Preloading with play-pause-reset technique`);
-            try {
-                await this.inactiveVideo.play();
-                this.inactiveVideo.pause();
-                this.inactiveVideo.currentTime = 0;
-                console.log(`[IMMEDIATE] Preload successful`);
-            } catch (preloadError) {
-                console.error(`[IMMEDIATE] Preload failed: ${preloadError.message}`);
-                // Continue anyway
-            }
-            
-            // Fire sequence started event if multiple videos
-            if (videoList.length > 1) {
-                console.log(`[IMMEDIATE] Starting sequence of ${videoList.length} videos`);
-                this.fireEvent('sequenceStarted', { total: videoList.length }, commandId);
-            }
-            
-            // Play and show
-            console.log(`[IMMEDIATE] Playing first video...`);
-            try {
-                const playPromise = this.inactiveVideo.play();
-                if (playPromise !== undefined) {
-                    await playPromise;
-                    console.log(`[IMMEDIATE] First video playback started successfully`);
-                } else {
-                    console.log(`[IMMEDIATE] First video play() returned undefined`);
-                }
-            } catch (playError) {
-                console.error(`[IMMEDIATE] Error during play(): ${playError}`);
-                throw playError;
-            }
-            
-            this.inactiveVideo.style.opacity = '1';
-            this.activeVideo.style.opacity = '0';
-            console.log(`[IMMEDIATE] Set opacity - inactive=1, active=0`);
-            
-            // Fire video started event
-            this.fireEvent('videoStarted', {
-                video: firstVideo,
-                index: 0,
-                total: videoList.length
-            }, commandId);
-            
-            // Set up playback completion handler
-            console.log(`[IMMEDIATE] Setting up onended handler`);
-            this.inactiveVideo.onended = () => {
-                // Minimal fix: Check if this sequence is still active
-                if (this.activeSequenceId !== commandId) {
-                    console.log(`[IMMEDIATE] Ignoring end event for interrupted sequence ${commandId}`);
-                    return;
-                }
-                
-                console.log(`[IMMEDIATE] First video ended: ${firstVideo}`);
-                this.fireEvent('videoEnded', {
-                    video: firstVideo,
-                    index: 0,
-                    total: videoList.length
-                }, commandId);
-                
-                if (remainingVideos.length > 0) {
-                    // Continue with next video in sequence
-                    console.log(`[IMMEDIATE] Moving to next video, ${remainingVideos.length} remaining`);
-                    this.playNextInSequence(remainingVideos, commandId, 1, videoList.length);
-                } else {
-                    // End of sequence
-                    if (videoList.length > 1) {
-                        console.log(`[IMMEDIATE] End of sequence reached`);
-                        this.fireEvent('sequenceEnded', {}, commandId);
-                    }
-                    
-                    // Return to idle
-                    console.log(`[IMMEDIATE] Returning to idle`);
-                    this.returnToIdle(commandId);
-                }
-            };
-            
-            // Swap references
-            console.log(`[IMMEDIATE] Swapping video references`);
-            this.swapVideos();
-            console.log(`[IMMEDIATE] After swap - Active: src=${this.activeVideo.src.split('/').pop()}, muted=${this.activeVideo.muted}`);
-            console.log(`[IMMEDIATE] After swap - Inactive: src=${this.inactiveVideo.src.split('/').pop()}, muted=${this.inactiveVideo.muted}`);
-        } catch (error) {
-            console.error(`[IMMEDIATE] ERROR: ${error.message}`, error);
-            this.fireEvent('error', { error: error.message }, commandId);
-            
-            // Try to continue with next video if available
-            if (remainingVideos.length > 0) {
-                console.log(`[IMMEDIATE] Trying to recover with next video in sequence`);
-                this.playNextInSequence(remainingVideos, commandId, 1, videoList.length);
-            } else {
-                console.log(`[IMMEDIATE] No more videos, returning to idle`);
-                this.returnToIdle(commandId);
-            }
-        }
-    }
-    
     /**
-     * Play the next video in a sequence
-     * @param {string[]} videoList - Remaining videos to play
-     * @param {string} commandId - Unique ID for this command
-     * @param {number} index - Current index in the sequence
-     * @param {number} total - Total number of videos in sequence
-     */
-    async playNextInSequence(videoList, commandId, index, total) {
-        // Minimal fix: Check if this sequence is still active
-        if (this.activeSequenceId !== commandId) {
-            console.log(`[SEQUENCE] Skipping next video in interrupted sequence ${commandId}`);
-            return;
-        }
-        
-        const nextVideo = videoList[0];
-        const remainingVideos = videoList.slice(1);
-        
-        console.log(`[SEQUENCE] Playing next in sequence: ${nextVideo} (${index+1}/${total})`);
-        console.log(`[SEQUENCE] Active video before: src=${this.activeVideo.src.split('/').pop()}, muted=${this.activeVideo.muted}, readyState=${this.activeVideo.readyState}, paused=${this.activeVideo.paused}`);
-        console.log(`[SEQUENCE] Inactive video before: src=${this.inactiveVideo.src.split('/').pop()}, muted=${this.inactiveVideo.muted}, readyState=${this.inactiveVideo.readyState}, paused=${this.inactiveVideo.paused}`);
-        
-        try {
-            // Preload the next video if there are more in sequence
-            if (remainingVideos.length > 0) {
-                this.preloadNextVideoInBackground(remainingVideos[0]);
-            }
-            
-            // Prepare inactive video
-            console.log(`[SEQUENCE] Setting inactive video src to: ${nextVideo}`);
-            this.inactiveVideo.src = nextVideo;
-            this.inactiveVideo.loop = false;
-            this.inactiveVideo.muted = false; // Explicitly unmute
-            console.log(`[SEQUENCE] Inactive video muted state after setting: ${this.inactiveVideo.muted}`);
-            
-            // Wait for complete loading - ensure readyState 4
-            await new Promise((resolve, reject) => {
-                const checkReadyState = () => {
-                    if (this.inactiveVideo.readyState >= 4) {
-                        // HAVE_ENOUGH_DATA
-                        console.log(`[SEQUENCE] Video fully loaded, readyState=${this.inactiveVideo.readyState}`);
-                        resolve();
-                    } else if (this.inactiveVideo.error) {
-                        reject(new Error(`Video load error: ${this.inactiveVideo.error.message || 'Unknown error'}`));
-                    } else {
-                        // Poll until ready
-                        console.log(`[SEQUENCE] Waiting for video to load more data, current readyState=${this.inactiveVideo.readyState}`);
-                        setTimeout(checkReadyState, 50); // Check more frequently
-                    }
-                };
-                
-                // Start checking
-                this.inactiveVideo.addEventListener('canplaythrough', resolve, { once: true });
-                this.inactiveVideo.addEventListener('error', () => reject(new Error('Video load failed')), { once: true });
-                
-                // Also poll in case events don't fire
-                checkReadyState();
-            });
-            
-            // Preload with play-pause-reset technique to ensure decoder is ready
-            console.log(`[SEQUENCE] Preloading with play-pause-reset technique`);
-            try {
-                await this.inactiveVideo.play();
-                this.inactiveVideo.pause();
-                this.inactiveVideo.currentTime = 0;
-                console.log(`[SEQUENCE] Preload successful`);
-            } catch (preloadError) {
-                console.error(`[SEQUENCE] Preload failed: ${preloadError.message}`);
-                // Continue anyway
-            }
-            
-            // Mute active video
-            console.log(`[SEQUENCE] Muting active video (was: ${this.activeVideo.muted})`);
-            this.activeVideo.muted = true;
-            
-            // Play first, then show (to ensure the first frame is ready)
-            console.log(`[SEQUENCE] Playing inactive video...`);
-            const playPromise = this.inactiveVideo.play();
-            
-            // Wait a tiny moment to ensure playback has started
-            await new Promise(resolve => setTimeout(resolve, 10));
-            
-            // Now show it - immediate switch with no transition
-            this.inactiveVideo.style.opacity = '1';
-            this.activeVideo.style.opacity = '0';
-            console.log(`[SEQUENCE] Set opacity - inactive=1, active=0`);
-            
-            // Make sure play completes
-            await playPromise;
-            console.log(`[SEQUENCE] Inactive video playback started successfully`);
-            
-            // Fire video started event
-            this.fireEvent('videoStarted', {
-                video: nextVideo,
-                index: index,
-                total: total
-            }, commandId);
-            
-            // Set up completion handler
-            console.log(`[SEQUENCE] Setting up onended handler`);
-            this.inactiveVideo.onended = () => {
-                // Minimal fix: Check if this sequence is still active
-                if (this.activeSequenceId !== commandId) {
-                    console.log(`[SEQUENCE] Ignoring end event for interrupted sequence ${commandId}`);
-                    return;
-                }
-                
-                console.log(`[SEQUENCE] Video ended: ${nextVideo}`);
-                this.fireEvent('videoEnded', {
-                    video: nextVideo,
-                    index: index,
-                    total: total
-                }, commandId);
-                
-                if (remainingVideos.length > 0) {
-                    // Continue with next video
-                    console.log(`[SEQUENCE] Moving to next video, ${remainingVideos.length} remaining`);
-                    this.playNextInSequence(remainingVideos, commandId, index + 1, total);
-                } else {
-                    // End of sequence
-                    console.log(`[SEQUENCE] End of sequence reached`);
-                    this.fireEvent('sequenceEnded', {}, commandId);
-                    
-                    // Return to idle
-                    console.log(`[SEQUENCE] Returning to idle`);
-                    this.returnToIdle(commandId);
-                }
-            };
-            
-            // Swap references
-            console.log(`[SEQUENCE] Swapping video references`);
-            this.swapVideos();
-            console.log(`[SEQUENCE] After swap - Active: src=${this.activeVideo.src.split('/').pop()}, muted=${this.activeVideo.muted}`);
-            console.log(`[SEQUENCE] After swap - Inactive: src=${this.inactiveVideo.src.split('/').pop()}, muted=${this.inactiveVideo.muted}`);
-        } catch (error) {
-            console.error(`[SEQUENCE] ERROR playing next in sequence: ${error.message}`, error);
-            this.fireEvent('error', { error: error.message }, commandId);
-            
-            // Try next video
-            if (remainingVideos.length > 0) {
-                console.log(`[SEQUENCE] Trying to recover with next video in sequence`);
-                this.playNextInSequence(remainingVideos, commandId, index + 1, total);
-            } else {
-                console.log(`[SEQUENCE] No more videos, returning to idle`);
-                this.returnToIdle(commandId);
-            }
-        }
-    }
+	 * Immediately play a video (interrupting current content)
+	 * Frame-accurate swap via requestVideoFrameCallback — Chrome-only
+	 */
+	async playVideoImmediate(videoList, commandId) {
+		const firstVideo      = videoList[0];
+		const remainingVideos = videoList.slice(1);
+
+		console.log(`[IMMEDIATE] Starting immediate video playback: ${firstVideo}`);
+
+		/*–– housekeeping ––*/
+		this.videoQueue     = [];
+		this.activeSequenceId = commandId;
+		this.currentState     = 'playing';
+		this.currentCommandId = commandId;
+
+		/*–– clear any lingering onended from current active video ––*/
+		if (this.activeVideo) this.activeVideo.onended = null;                 // ★ NEW
+
+		try {
+			/*–– prep inactive video ––*/
+			this.inactiveVideo.src   = firstVideo;
+			this.inactiveVideo.loop  = false;
+			this.inactiveVideo.muted = false;
+
+			if (remainingVideos.length) this.preloadNextVideoInBackground(remainingVideos[0]);
+
+			/*–– ensure ready ––*/
+			await new Promise((resolve, reject) => {
+				const check = () => {
+					if (this.inactiveVideo.readyState >= 4) return resolve();
+					if (this.inactiveVideo.error)           return reject(this.inactiveVideo.error);
+					setTimeout(check, 50);
+				};
+				this.inactiveVideo.addEventListener('canplaythrough', resolve, { once: true });
+				this.inactiveVideo.addEventListener('error', reject, { once: true });
+				check();
+			});
+
+			/*–– pre-decode one full GOP ––*/
+			await this.inactiveVideo.play();
+			this.inactiveVideo.pause();
+			this.inactiveVideo.currentTime = 0;
+
+			/*–– wait until buffer ≥ HAVE_FUTURE_DATA (3) ––*/                 // ★ NEW
+			while (this.inactiveVideo.readyState < 3) {
+				await new Promise(r => setTimeout(r, 30));
+			}
+
+			/*–– start playback ––*/
+			const playPromise = this.inactiveVideo.play();
+
+			/*–– frame-accurate swap ––*/                                       // ★ NEW
+			this.inactiveVideo.requestVideoFrameCallback(() => {
+				console.log('[TIMING] Frame swap OK for', this.inactiveVideo.src);
+				// NEW — one-frame overlap, no flash, still a hard cut
+				this.inactiveVideo.style.opacity = '1';        // Step 1
+				requestAnimationFrame(() => {                  // wait 1 vsync
+					this.activeVideo.style.opacity = '0';      // Step 2
+					this.swapVideos();                         // maintain references
+				});                                               // logical swap after pixels visible
+			});
+
+			await playPromise;
+			this.fireEvent('videoStarted', { video: firstVideo, index: 0, total: videoList.length }, commandId);
+
+			/*–– onended ––*/
+			this.inactiveVideo.onended = () => {
+				if (remainingVideos.length) {
+					this.playNextInSequence(remainingVideos, commandId, 1, videoList.length);
+				} else {
+					if (videoList.length > 1) this.fireEvent('sequenceEnded', {}, commandId);
+					this.returnToIdle(commandId);
+				}
+			};
+		} catch (err) {
+			console.error('[IMMEDIATE] ERROR:', err);
+			this.fireEvent('error', { error: err.message }, commandId);
+			remainingVideos.length
+				? this.playNextInSequence(remainingVideos, commandId, 1, videoList.length)
+				: this.returnToIdle(commandId);
+		}
+	}
+
     
     /**
      * Preload a video in the background
@@ -562,97 +337,154 @@ class DMRPlayer {
             document.body.removeChild(oldVideo);
         }
     }
+	
+	
+	async playNextInSequence(videoList, commandId, index, total) {
+		if (this.activeSequenceId !== commandId) return; // interrupted
+
+		const nextVideo        = videoList[0];
+		const remainingVideos  = videoList.slice(1);
+
+		/*–– clear any lingering onended ––*/                                   // ★ NEW
+		if (this.activeVideo) this.activeVideo.onended = null;
+
+		try {
+			/*–– prep inactive video ––*/
+			this.inactiveVideo.src   = nextVideo;
+			this.inactiveVideo.loop  = false;
+			this.inactiveVideo.muted = false;
+
+			if (remainingVideos.length) this.preloadNextVideoInBackground(remainingVideos[0]);
+
+			/*–– ensure ready ––*/
+			await new Promise((resolve, reject) => {
+				const check = () => {
+					if (this.inactiveVideo.readyState >= 4) return resolve();
+					if (this.inactiveVideo.error)           return reject(this.inactiveVideo.error);
+					setTimeout(check, 50);
+				};
+				this.inactiveVideo.addEventListener('canplaythrough', resolve, { once: true });
+				this.inactiveVideo.addEventListener('error', reject, { once: true });
+				check();
+			});
+
+			/*–– pre-decode ––*/
+			await this.inactiveVideo.play();
+			this.inactiveVideo.pause();
+			this.inactiveVideo.currentTime = 0;
+
+			/*–– wait until buffer ≥ HAVE_FUTURE_DATA ––*/                      // ★ NEW
+			while (this.inactiveVideo.readyState < 3) {
+				await new Promise(r => setTimeout(r, 30));
+			}
+
+			/*–– start playback ––*/
+			const playPromise = this.inactiveVideo.play();
+
+			/*–– frame-accurate swap ––*/                                       // ★ NEW
+			this.inactiveVideo.requestVideoFrameCallback(() => {
+				console.log('[TIMING] Frame swap OK for', this.inactiveVideo.src);
+				// NEW — one-frame overlap, no flash, still a hard cut
+				this.inactiveVideo.style.opacity = '1';        // Step 1
+				requestAnimationFrame(() => {                  // wait 1 vsync
+					this.activeVideo.style.opacity = '0';      // Step 2
+					this.swapVideos();                         // maintain references
+				});
+			});
+
+			await playPromise;
+			this.fireEvent('videoStarted', { video: nextVideo, index, total }, commandId);
+
+			this.inactiveVideo.onended = () => {
+				remainingVideos.length
+					? this.playNextInSequence(remainingVideos, commandId, index + 1, total)
+					: (this.fireEvent('sequenceEnded', {}, commandId), this.returnToIdle(commandId));
+			};
+		} catch (err) {
+			console.error('[SEQUENCE] ERROR:', err);
+			this.fireEvent('error', { error: err.message }, commandId);
+			remainingVideos.length
+				? this.playNextInSequence(remainingVideos, commandId, index + 1, total)
+				: this.returnToIdle(commandId);
+		}
+	}
     
     /**
      * Return to idle loop
      * @param {string} commandId - Unique ID for this command
      */
     async returnToIdle(commandId) {
-        console.log('Returning to idle loop');
-        
-        // Clear any queued content
-        this.videoQueue = [];
-        
-        // Minimal fix: Clear active sequence ID on return to idle
-        this.activeSequenceId = null;
-        
-        // If we're already idle, do nothing
-        if (this.currentState === 'idle') {
-            return;
-        }
-        
-        // Immediately mute current video to stop sound
-        this.activeVideo.muted = true;
-        
-        try {
-            // Prepare inactive video with idle
-            this.inactiveVideo.srcObject = null; // Clear any WebRTC stream
-            this.inactiveVideo.src = this.idleVideoPath;
-            this.inactiveVideo.loop = true;
-            this.inactiveVideo.muted = false;
-            
-            // Wait for idle to be ready - ensure readyState 4
-            await new Promise((resolve, reject) => {
-                const checkReadyState = () => {
-                    if (this.inactiveVideo.readyState >= 4) {
-                        // HAVE_ENOUGH_DATA
-                        console.log(`Idle video fully loaded, readyState=${this.inactiveVideo.readyState}`);
-                        resolve();
-                    } else if (this.inactiveVideo.error) {
-                        reject(new Error(`Idle video load error: ${this.inactiveVideo.error.message || 'Unknown error'}`));
-                    } else {
-                        // Poll until ready
-                        console.log(`Waiting for idle video to load more data, current readyState=${this.inactiveVideo.readyState}`);
-                        setTimeout(checkReadyState, 50);
-                    }
-                };
-                
-                // Start checking
-                this.inactiveVideo.addEventListener('canplaythrough', resolve, { once: true });
-                this.inactiveVideo.addEventListener('error', () => reject(new Error('Idle video load failed')), { once: true });
-                
-                // Also poll in case events don't fire
-                checkReadyState();
-            });
-            
-            // Play first, then show (to ensure the first frame is ready)
-            const playPromise = this.inactiveVideo.play();
-            
-            // Wait a tiny moment to ensure playback has started
-            await new Promise(resolve => setTimeout(resolve, 10));
-            
-            // Now show it
-            this.inactiveVideo.style.opacity = '1';
-            this.activeVideo.style.opacity = '0';
-            
-            // Make sure play completes
-            await playPromise;
-            
-            // Fully stop the previous video
-            if (this.activeVideo.srcObject) {
-                // If it was a WebRTC stream, clean up properly
-                this.activeVideo.srcObject = null;
-            } else {
-                this.activeVideo.pause();
-                this.activeVideo.currentTime = 0;
-            }
-            
-            // Update state
-            this.currentState = 'idle';
-            
-            // Fire event
-            this.fireEvent('returnedToIdle', {}, commandId || this.currentCommandId);
-            
-            // Swap references
-            this.swapVideos();
-        } catch (error) {
-            console.error(`ERROR returning to idle: ${error.message}`);
-            this.fireEvent('error', { error: error.message }, commandId || this.currentCommandId);
-            
-            // Try again with delay
-            setTimeout(() => this.returnToIdle(commandId), 1000);
-        }
-    }
+		console.log('Returning to idle loop');
+
+		/*–– clear queue & sequence ––*/
+		this.videoQueue      = [];
+		this.activeSequenceId = null;
+
+		if (this.currentState === 'idle') return;                 // already there
+
+		/*–– stop audio on active clip ––*/
+		this.activeVideo.muted  = true;
+		if (this.activeVideo) this.activeVideo.onended = null;    // clear stale handler
+
+		try {
+			/*–– prepare inactive video with idle clip ––*/
+			this.inactiveVideo.srcObject = null;
+			this.inactiveVideo.src   = this.idleVideoPath;
+			this.inactiveVideo.loop  = true;
+			this.inactiveVideo.muted = false;
+
+			/*–– wait until fully buffered ––*/
+			await new Promise((resolve, reject) => {
+				const check = () => {
+					if (this.inactiveVideo.readyState >= 4) return resolve();
+					if (this.inactiveVideo.error)           return reject(this.inactiveVideo.error);
+					setTimeout(check, 50);
+				};
+				this.inactiveVideo.addEventListener('canplaythrough', resolve, { once: true });
+				this.inactiveVideo.addEventListener('error', reject, { once: true });
+				check();
+			});
+
+			/*–– pre-decode first GOP ––*/
+			await this.inactiveVideo.play();
+			this.inactiveVideo.pause();
+			this.inactiveVideo.currentTime = 0;
+
+			while (this.inactiveVideo.readyState < 3) {           // HAVE_FUTURE_DATA
+				await new Promise(r => setTimeout(r, 30));
+			}
+
+			/*–– start playback ––*/
+			const playPromise = this.inactiveVideo.play();
+
+			/*–– frame-accurate swap ––*/
+			this.inactiveVideo.requestVideoFrameCallback(() => {
+				console.log('[TIMING] Frame swap OK for idle');
+				this.inactiveVideo.style.opacity = '1';
+				this.activeVideo .style.opacity = '0';
+				this.swapVideos();                                 // maintain references
+			});
+
+			await playPromise;
+
+			/*–– fully stop previous clip ––*/
+			if (this.activeVideo.srcObject) {
+				this.activeVideo.srcObject = null;
+			} else {
+				this.activeVideo.pause();
+				this.activeVideo.currentTime = 0;
+			}
+
+			/*–– update state & fire event ––*/
+			this.currentState = 'idle';
+			this.fireEvent('returnedToIdle', {}, commandId || this.currentCommandId);
+
+		} catch (err) {
+			console.error('ERROR returning to idle:', err);
+			this.fireEvent('error', { error: err.message }, commandId || this.currentCommandId);
+			setTimeout(() => this.returnToIdle(commandId), 1000); // retry
+		}
+	}
     
     /**
      * Stop all playback

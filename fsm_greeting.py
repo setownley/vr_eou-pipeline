@@ -16,20 +16,25 @@ class GreetingFSM(BaseFSM):
         
         if hour < 12:
             greeting = "Good morning!"
-            self.set_video_hint(["G1"])
+            video_segment = ["G1"]
         elif hour < 18:
             greeting = "Good afternoon!"
-            self.set_video_hint(["G2"])
+            video_segment = ["G2"]
         else:
             greeting = "Good evening!"
-            self.set_video_hint(["G3"])
+            video_segment = ["G3"]
             
         # Each greeting video includes the full welcome message
-        return f"{greeting} Welcome to our clinic. How can I help you today?"
+        return self.format_response(
+            f"{greeting} Welcome to our clinic. How can I help you today?",
+            video_segment
+        )
         
     def resume(self, text):
         """Resume greeting conversation"""
         # Greeting is a simple one-turn interaction
         self.state = 'complete'
-        self.set_video_hint(["I8"])  # Generic help question
-        return "How can I help you today?"
+        return self.format_response(
+            "How can I help you today?",
+            ["I8"]  # Generic help question
+        )
