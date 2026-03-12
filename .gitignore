@@ -1,11 +1,12 @@
-.venv/
-__pycache__/
-**pycache**/
-*.pyc
-*.pyo
-.env
-.voice_archives
-whisper.cpp/
-voice_archives/
-digital_receptionist.log
-/videos/
+# Ignore everything by default
+*
+
+# Explicitly allow root-level files only
+!*.py
+!.gitignore
+!.env.example
+!README.txt
+!README.md
+
+# Block all subdirectories
+*/

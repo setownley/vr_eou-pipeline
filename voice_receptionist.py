@@ -10,6 +10,10 @@ import threading
 import os
 from collections import deque
 import logging
+import multiprocessing as mp
+from multiprocessing import Queue, Process
+import queue  # for queue.Empty exception
+import signal
 
 from dialog_manager import DialogManager
 from intent_classifier import IntentClassifier
@@ -19,6 +23,13 @@ from fsm_facilities import FacilitiesFSM
 from fsm_information import InformationFSM
 from reference_data import DoctorDatabase, AppointmentDatabase
 from video_player import VideoPlayer
+from whisper_pybind_module import transcribe_audio
+
+from whisper_pybind_module import (
+    initialize_whisper as initialize_whisper_inprocess,
+    transcribe_audio as transcribe_audio_inprocess
+)
+from whisper_thread import WhisperThread
 
 # Configure logging
 logging.basicConfig(
@@ -27,7 +38,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger("voice_receptionist")
 
-# Whisper configuration from whisper_module.py
+# Whisper configuration
 WHISPER_BINARY = os.path.join("whisper.cpp", "build", "bin", "Release", "whisper-cli.exe")
 WHISPER_MODEL = os.path.join("whisper.cpp", "models", "ggml-tiny.en.bin")
 WHISPER_PROMPT = "The patient names today are Patel, Manmohan, Sukhdeep, Najat, and Jeevika."
@@ -38,61 +49,340 @@ CHANNELS = 1
 CHUNK_SAMPLES = 512  # Required by Silero at 16kHz
 CHUNK_DURATION_SEC = CHUNK_SAMPLES / SAMPLE_RATE
 MAX_RECORD_TIME = 10
-EOS_TIMEOUT_SEC = 0.300  # Changed from 0.6 to 0.05 to reduce latency
+EOS_TIMEOUT_SEC = 0.300
 SILENCE_FRAMES_REQUIRED = int(EOS_TIMEOUT_SEC / CHUNK_DURATION_SEC)
-PRE_ROLL_SEC = 0.6  # Amount of pre-voice audio to include before trimming
+PRE_ROLL_SEC = 0.6
 
-# Add global variables to track latency measurements
+# Global variables for latency tracking
 latency_measurements = []
 eos_timestamp = None
-last_speech_timestamp = None  # New global variable to track last speech
-last_response_time = 0  # Track when system last responded
+last_speech_timestamp = None
+last_response_time = 0
+_vad_model = None
+_vad_utils = None
 
 # Special marker for text mode switch
 TEXT_MODE_MARKER = "#TEXT_MODE#"
 
-def transcribe_wav(filepath):
-    """Transcribe audio using Whisper CLI"""
-    if not os.path.exists(filepath):
-        raise FileNotFoundError(f"[ERROR] Audio file not found: {filepath}")
-    if not os.path.exists(WHISPER_MODEL):
-        raise FileNotFoundError(f"[ERROR] Whisper model not found: {WHISPER_MODEL}")
-    if not os.path.exists(WHISPER_BINARY):
-        raise FileNotFoundError(f"[ERROR] Whisper binary not found: {WHISPER_BINARY}")
+# Use in-process Whisper binding instead of subprocess
+USE_INPROCESS_WHISPER = True
 
-    logger.info(f"Transcribing: {filepath}")
-    start_time = time.time()
 
-    cmd = [
-        WHISPER_BINARY,
-        "-m", WHISPER_MODEL,
-        "-f", filepath,
-        "-otxt",
-        "-nt",
-        "--prompt", WHISPER_PROMPT
-    ]
+if USE_INPROCESS_WHISPER:
+    from whisper_processor_inprocess import (
+        initialize_whisper_inprocess,
+        transcribe_audio_inprocess,
+    )
+else:
+    _whisper_process = None
+    _whisper_input_queue = None
+    _whisper_output_queue = None
+    from voice_receptionist_subprocess import (
+        initialize_whisper_process,
+        shutdown_whisper_process,
+        transcribe_audio_via_process,
+    )
 
+# Global variables for Whisper process
+# _whisper_process = None
+# _whisper_input_queue = None
+# _whisper_output_queue = None
+
+# Global VAD model
+_vad_model = None
+_vad_utils = None
+
+#os.environ["CUDA_LAUNCH_BLOCKING"] = "1"
+
+whisper_thread = None
+
+
+import sounddevice as sd
+import numpy as np
+import threading
+import time
+from collections import deque
+import torch
+
+
+
+import sounddevice as sd
+import numpy as np
+import threading
+import time
+from collections import deque
+import torch
+
+
+def sanity_benchmark(model, audio_buffer):
+    print("\n[🔬] Sanity benchmark inside voice_receptionist.py")
+    for i in range(5):
+        model.reset_timings()
+        t0 = time.perf_counter()
+        model.transcribe_text_numpy(audio_buffer, 16000)
+        wall = (time.perf_counter() - t0) * 1000
+        tm = model.get_timings()
+        print(f"Run {i+1} | wall {wall:.1f} ms | encode {tm['encode_ms']:.1f} | decode {tm['decode_ms']:.1f}")
+
+
+class LongLivedMicManager:
+    def __init__(self, vad_model, vad_utils, samplerate=16000, chunk_size=512,
+                 silence_timeout=0.300, pre_roll=0.6, silence_threshold=0.5):
+        self._tick = 0  # ← counts how many chunks we've processed
+
+        # VAD model and utilities (torch-based)
+        self.vad_model = vad_model.eval().cpu()
+        self.get_speech_timestamps, *_ = vad_utils
+
+        # Audio parameters
+        self.samplerate = samplerate
+        self.chunk_size = chunk_size
+        self.input_tensor = torch.zeros(1, self.chunk_size)
+        chunk_duration = chunk_size / samplerate
+
+        # EOS detection settings
+        self.silence_frames_required = int(silence_timeout / chunk_duration)
+        self.pre_roll_chunks = int(pre_roll / chunk_duration)
+        self.silence_threshold = silence_threshold
+
+        # Buffers
+        self.ring_buffer = deque(maxlen=self.pre_roll_chunks)
+        self.audio_buffer = []
+
+        # VAD state
+        self.voice_started = False
+        self.silence_frames = 0
+        self.vad_enabled = True
+        self.speech_detected_callback = None
+        self.running = False
+
+        # Persistent audio stream
+        self.stream = sd.InputStream(
+            samplerate=samplerate,
+            channels=1,
+            dtype='float32',
+            blocksize=chunk_size,
+            callback=self._audio_callback
+        )
+
+    def _audio_callback(self, indata, frames, time_info, status):
+        # if status:                                                    remove prints
+            # print(f"[VAD] Stream status warning: {status}")
+        chunk = indata[:, 0].astype(np.float32).flatten()
+        # Always keep ring buffer updated
+        self.ring_buffer.append(chunk)
+        # If currently recording, buffer into audio_buffer
+        if self.voice_started:
+            self.audio_buffer.append(chunk)
+
+    def _vad_loop(self):
+        print("[VAD] Background VAD thread started")
+        while self.running:
+            if not self.vad_enabled:
+                time.sleep(0.1)
+                continue
+
+            if not self.ring_buffer:
+                time.sleep(0.01)
+                continue
+
+            self._tick += 1
+
+            # ⏳ Only run VAD on every 2nd (or 3rd) chunk
+            if self._tick % 2 != 0:
+                time.sleep(0.01)
+                continue
+
+            chunk = self.ring_buffer[-1]
+
+            # Pre-allocated tensor path (replace with yours if needed)
+            self.input_tensor[0] = torch.from_numpy(chunk)
+            with torch.no_grad():
+                prob = self.vad_model(self.input_tensor, self.samplerate).item()
+
+            # VAD logic as before...
+            if not self.voice_started:
+                if prob > self.silence_threshold:
+                    self.voice_started = True
+                    self.audio_buffer = list(self.ring_buffer)
+                    self.silence_frames = 0
+            else:
+                if prob <= self.silence_threshold:
+                    self.silence_frames += 1
+                    if self.silence_frames >= self.silence_frames_required:
+                        audio_data = np.concatenate(self.audio_buffer)
+                        if self.speech_detected_callback:
+                            self.speech_detected_callback(audio_data)
+                        self.voice_started = False
+                        self.audio_buffer = []
+                        self.silence_frames = 0
+                        time.sleep(0.1)
+                else:
+                    self.audio_buffer.append(chunk)
+                    self.silence_frames = 0
+            time.sleep(0.01)
+
+
+    def start(self):
+        self.running = True
+        self.stream.start()
+        self.vad_thread = threading.Thread(target=self._vad_loop, daemon=True)
+        self.vad_thread.start()
+
+    def stop(self):
+        self.running = False
+        time.sleep(0.2)
+        self.stream.stop()
+        self.stream.close()
+
+    def mute(self):
+        print("[VAD] Muting during video playback")
+        self.vad_enabled = False
+        # Clear buffers to avoid stale audio
+        self.ring_buffer.clear()
+        self.audio_buffer = []
+        self.voice_started = False
+        self.silence_frames = 0
+
+    def unmute(self):
+        print("[VAD] Unmuting after video playback")
+        time.sleep(0.2)
+        self.vad_enabled = True
+
+    def on_speech_detected(self, callback):
+        self.speech_detected_callback = callback
+
+    def is_listening(self):
+        return self.running and self.vad_enabled
+
+
+
+def transcribe_audio(audio_data, sample_rate=16000):
+    if USE_INPROCESS_WHISPER:
+        print(f"[debug] audio samples = {len(audio_data)}")
+        return transcribe_audio_inprocess(audio_data, sample_rate)
+    else:
+        return transcribe_audio_via_process(audio_data, sample_rate)
+
+def initialize_vad():
+    """Initialize VAD model once at startup"""
+    global _vad_model, _vad_utils
+    if _vad_model is None:
+        _vad_model, _vad_utils = torch.hub.load(
+            repo_or_dir='snakers4/silero-vad', 
+            model='silero_vad', 
+            force_reload=False
+        )
+        _vad_model = _vad_model.cpu()
+        _vad_model.eval()
+    return _vad_model, _vad_utils
+
+def whisper_worker_process(input_queue, output_queue):
+    """Whisper worker that runs in a separate process"""
+    import sys
+    import os
+    import numpy as np
+    import signal
+    
+    # Handle interrupts gracefully
+    def signal_handler(sig, frame):
+        return
+    
+    signal.signal(signal.SIGINT, signal_handler)
+    
     try:
-        import subprocess
-        result = subprocess.run(cmd, capture_output=True, text=True)
-        if result.returncode != 0:
-            logger.error(f"Whisper CLI failed: {result.stderr}")
-            return ""
-
-        txt_path = filepath + ".txt"
-        if not os.path.exists(txt_path):
-            logger.error("Transcription output not found.")
-            return ""
-
-        with open(txt_path, "r", encoding="utf-8") as f:
-            transcription = f.read().strip()
-            
-        end_time = time.time()
-        logger.info(f"Transcription took {(end_time - start_time)*1000:.0f}ms: {transcription}")
-        return transcription
+        # Add paths for the Whisper process
+        sys.path.append("whisper.cpp/build_with_python/bin")
+        os.add_dll_directory(os.path.abspath("whisper.cpp/build_with_python/bin"))
+        
+        from whisper_pybind_module import initialize_whisper, transcribe_audio
+        
+        # Initialize Whisper in this process
+        initialize_whisper("whisper.cpp/models/ggml-tiny.en.bin")
+        print("Whisper initialized in separate process")
+        
+        while True:
+            try:
+                item = input_queue.get(timeout=0.5)
+                
+                if item is None:  # Shutdown signal
+                    break
+                    
+                audio_data, sample_rate = item
+                
+                # Transcribe
+                result = transcribe_audio(audio_data, sample_rate)
+                output_queue.put(result)
+                
+            except queue.Empty:
+                continue
+            except KeyboardInterrupt:
+                break
+            except Exception as e:
+                print(f"Whisper process error: {e}")
+                output_queue.put("")
+    except KeyboardInterrupt:
+        pass
     except Exception as e:
-        logger.error(f"Error during transcription: {str(e)}")
-        return ""
+        print(f"Fatal error in Whisper process: {e}")
+
+def initialize_whisper_process():
+    """Initialize the Whisper process and queues"""
+    global _whisper_process, _whisper_input_queue, _whisper_output_queue
+    
+    if _whisper_process is None or not _whisper_process.is_alive():
+        _whisper_input_queue = mp.Queue()
+        _whisper_output_queue = mp.Queue()
+        
+        _whisper_process = mp.Process(
+            target=whisper_worker_process, 
+            args=(_whisper_input_queue, _whisper_output_queue)
+        )
+        _whisper_process.start()
+        
+        # Wait for process to initialize
+        time.sleep(1.0)
+        print("Whisper process started")
+    
+    return _whisper_input_queue, _whisper_output_queue
+
+def shutdown_whisper_process():
+    """Shutdown the Whisper process cleanly"""
+    global _whisper_process, _whisper_input_queue, _whisper_output_queue
+    
+    if _whisper_process and _whisper_process.is_alive():
+        try:
+            _whisper_input_queue.put(None)  # Send shutdown signal
+            _whisper_process.join(timeout=2.0)
+            
+            if _whisper_process.is_alive():
+                _whisper_process.terminate()
+                _whisper_process.join(timeout=1.0)
+                
+        except Exception as e:
+            print(f"Error during shutdown: {e}")
+            if _whisper_process.is_alive():
+                _whisper_process.terminate()
+            
+        _whisper_process = None
+        _whisper_input_queue = None
+        _whisper_output_queue = None
+        print("Whisper process stopped")
+
+def transcribe_audio_via_process(audio_data, sample_rate=16000):
+    """Transcribe audio using the already-initialized Whisper subprocess"""
+    global _whisper_input_queue, _whisper_output_queue
+
+    if _whisper_input_queue is None or _whisper_output_queue is None:
+        raise RuntimeError("Whisper process not initialized. Call initialize_whisper_process() first.")
+
+    # Send audio for transcription
+    return transcribe_audio(audio_data, sample_rate)
+
+    # Wait for result
+    result = _whisper_output_queue.get()
+    return result
+
 
 def save_wav(filename, audio_data, samplerate):
     """Save audio data to WAV file"""
@@ -111,12 +401,8 @@ def _record_and_process_audio():
     # Initialize variables for this recording session
     last_speech_timestamp = None
     
-    # Load Silero model
-    model, utils = torch.hub.load(
-        repo_or_dir='snakers4/silero-vad', 
-        model='silero_vad', 
-        force_reload=False
-    )
+    # Get the pre-loaded VAD model
+    model, utils = initialize_vad()
     (get_speech_timestamps, save_audio, read_audio, _, _) = utils
     
     # State variables
@@ -131,7 +417,7 @@ def _record_and_process_audio():
     
     def audio_callback(indata, frames, time_info, status):
         nonlocal voice_started, voice_start_time, voice_end_time, eos_time, silence_queue
-        global eos_timestamp, last_speech_timestamp  # Access the global variables
+        global eos_timestamp, last_speech_timestamp
         
         if status:
             logger.warning(f"Stream status: {status}")
@@ -159,7 +445,6 @@ def _record_and_process_audio():
         print(f"\r[{'●' if is_speech else ' '}] {indicator:<20} {speech_prob:.2f}", end="")
 
         if is_speech:
-            # Update last speech timestamp whenever speech is detected
             last_speech_timestamp = time.time()
             
             if not voice_started:
@@ -173,11 +458,8 @@ def _record_and_process_audio():
                 if len(silence_queue) == SILENCE_FRAMES_REQUIRED:
                     voice_end_time = silence_queue[0]
                     eos_time = current_time
-                    
-                    # Record the timestamp when EOS is detected
                     eos_timestamp = time.time()
                     
-                    # Calculate and display the gap between last speech and EOS
                     if last_speech_timestamp:
                         silence_duration_ms = (eos_timestamp - last_speech_timestamp) * 1000
                         print(f"\n[🛑] Voice ended (EOS detected at {eos_timestamp})")
@@ -191,18 +473,21 @@ def _record_and_process_audio():
 
     print("\n[🎤] Listening... (press Ctrl+C to switch to text mode)")
     
+    # Create stream with explicit management
+    stream = sd.InputStream(
+        channels=CHANNELS,
+        samplerate=SAMPLE_RATE,
+        dtype='float32',
+        blocksize=CHUNK_SAMPLES,
+        callback=audio_callback
+    )
+    
     try:
-        with sd.InputStream(
-            channels=CHANNELS,
-            samplerate=SAMPLE_RATE,
-            dtype='float32',
-            blocksize=CHUNK_SAMPLES,
-            callback=audio_callback
-        ):
-            while not stop_event.wait(timeout=0.1):
-                if time.time() - start_time > MAX_RECORD_TIME:
-                    print("\n[⏱️] Max recording time reached")
-                    break
+        stream.start()
+        while not stop_event.wait(timeout=0.1):
+            if time.time() - start_time > MAX_RECORD_TIME:
+                print("\n[⏱️] Max recording time reached")
+                break
     except sd.CallbackStop:
         pass
     except KeyboardInterrupt:
@@ -211,12 +496,17 @@ def _record_and_process_audio():
     except Exception as e:
         logger.error(f"Recording error: {str(e)}")
         return ""
+    finally:
+        stream.stop()
+        stream.close()
+        # Give sounddevice time to fully release resources
+        time.sleep(0.1)
 
     # Check if we captured any voice
     if not voice_started:
         print("\n[❌] No voice detected")
-        eos_timestamp = None  # Reset the timestamp if no voice was detected
-        last_speech_timestamp = None  # Reset last speech timestamp
+        eos_timestamp = None
+        last_speech_timestamp = None
         return ""
         
     print("\n[💾] Processing audio...")
@@ -230,17 +520,58 @@ def _record_and_process_audio():
         audio_trimmed = audio[start_sample:]
     else:
         audio_trimmed = audio
+    # Before whisper test
+    print("[🧪] Stopping VAD completely...")
+    mic_manager.stop()
 
-    # Save to temp file for Whisper
-    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
-        temp_path = tmp.name
-        save_wav(temp_path, audio_trimmed, SAMPLE_RATE)
+    # Check if VAD thread actually stopped
+    if hasattr(mic_manager, 'vad_thread') and mic_manager.vad_thread.is_alive():
+        print("[🧪] Waiting for VAD thread to finish...")
+        mic_manager.vad_thread.join(timeout=2.0)  # Wait up to 2 seconds
+        
+        if mic_manager.vad_thread.is_alive():
+            print("[⚠️] WARNING: VAD thread still running after 2s - results may be affected")
+        else:
+            print("[✓] VAD thread stopped cleanly")
+    else:
+        print("[✓] VAD thread already stopped")
 
-    # Transcribe with Whisper
+    # Extra safety wait for any residual audio callbacks
+    time.sleep(0.5)
+
+    # Clear any PyTorch state
+    import torch
+    if torch.cuda.is_available():
+        print("[🧪] Clearing PyTorch GPU cache...")
+        torch.cuda.empty_cache()
+        torch.cuda.synchronize()
+        print("[✓] PyTorch GPU state cleared")
+
+    # Now test whisper in complete isolation
+    print("[🧪] Testing Whisper processing in isolation...")
+    # Transcribe using WhisperThread (non-blocking GPU-safe thread)
     whisper_start = time.time()
-    transcription = transcribe_wav(temp_path)
+    transcription = whisper_thread.transcribe_inline(audio_trimmed, SAMPLE_RATE)
     whisper_time = (time.time() - whisper_start) * 1000
-    print(f"[⏱️] Whisper processing took {whisper_time:.2f}ms")
+    print(f"[⏱️] Inline Whisper processing took {whisper_time:.2f}ms")
+    if isinstance(transcription, dict):
+        transcription = transcription.get("text", "")
+    whisper_time = (time.time() - whisper_start) * 1000
+    print(f"[⏱️] WhisperThread processing took {whisper_time:.2f}ms")
+
+
+    # Restart VAD with fresh instance
+    print("[🧪] Creating fresh VAD instance...")
+    try:
+        # Create completely new mic manager
+        mic_manager = LongLivedMicManager(vad_model, vad_utils)
+        mic_manager.on_speech_detected(lambda audio: whisper_thread.enqueue(audio, SAMPLE_RATE))
+        mic_manager.start()
+        print("[✓] Fresh VAD instance started successfully")
+    except Exception as e:
+        print(f"[❌] Error restarting VAD: {e}")
+        # Fallback: continue without VAD for this test
+
     
     # Create archives directory if it doesn't exist
     os.makedirs("voice_archives", exist_ok=True)
@@ -249,93 +580,68 @@ def _record_and_process_audio():
     timestamp = time.strftime("%Y%m%d_%H%M%S")
     output_path = f"voice_archives/audio_{timestamp}.wav"
     try:
-        shutil.copy(temp_path, output_path)
+        save_wav(output_path, audio_trimmed, SAMPLE_RATE)
     except Exception as e:
         logger.error(f"Could not archive audio: {str(e)}")
     
-    # Clean up temp file
-    try:
-        os.unlink(temp_path)
-        if os.path.exists(temp_path + ".txt"):
-            os.unlink(temp_path + ".txt")
-    except:
-        pass
-
     return transcription
 
 def capture_voice():
     """Capture voice using Silero VAD and return transcribed text"""
     global eos_timestamp, latency_measurements, last_speech_timestamp, last_response_time
     
-    # Keep trying to capture voice until successful or explicit switch to text mode
     while True:
         try:
-            # Check if we're in cooldown period after system response
             current_time = time.time()
             time_since_response = current_time - last_response_time
             
-            if time_since_response < 2.0:  # Reduced from 3.0 to 2.0 seconds for better responsiveness
+            if time_since_response < 2.0:
                 print(f"\n[🔒] Cooldown active ({time_since_response:.1f}s / 2.0s), waiting...")
-                # Sleep until cooldown is complete instead of returning empty string
                 time.sleep(max(0, 2.0 - time_since_response))
             
-            # Record and process audio
             transcription = _record_and_process_audio()
             
-            # Check if this is a signal to switch to text mode
             if transcription == TEXT_MODE_MARKER:
                 return TEXT_MODE_MARKER
                 
-            # Check for system feedback in transcription
             if transcription:
-                # Check for likely system feedback
                 lower_text = transcription.lower()
                 feedback_phrases = ["i see you're", "what's your name", "dr:", "please take", "welcome", 
                                    "do you have an appointment", "how can i help"]
                 
                 if any(phrase in lower_text for phrase in feedback_phrases):
                     print(f"\n[🔄] Detected likely system feedback: '{transcription}'")
-                    # Don't return - keep trying
                     continue
                     
-                # Got a valid transcription - return it
                 return transcription
             
-            # If we got no transcription, just keep trying
             print("\n[ℹ️] No voice detected or transcription failed, continuing to listen...")
-            time.sleep(0.5)  # Short pause to prevent CPU overuse
+            time.sleep(0.5)
             
         except KeyboardInterrupt:
-            # Explicit switch to text mode
             print("\n[⌨️] Switching to text input mode due to Ctrl+C")
             return TEXT_MODE_MARKER
         except Exception as e:
             logger.error(f"Error in voice capture: {str(e)}")
-            # On other errors, add small delay but try again
             time.sleep(1.0)
 
 def extract_video_segments(response):
     """Extract video segments from a response string"""
-    # Look for a pattern like [VIDEO: C2 → DR2 → C3]
     import re
     match = re.search(r'\[VIDEO: (.*?)\]', response)
     if match:
         segments_str = match.group(1)
-        # Split by the arrow and strip whitespace
         segments = [s.strip() for s in segments_str.split('→')]
         return segments
     return None
 
 def initialize_dialog_system():
     """Initialize the Digital Receptionist dialog system"""
-    # Load the intent classifier
     classifier = IntentClassifier.load('model.joblib')
     
-    # Setup reference data
     doctor_db = DoctorDatabase()
     appointment_db = AppointmentDatabase()
     
-    # Create and configure the dialog manager
     dialog_manager = DialogManager(classifier, doctor_db, appointment_db)
     dialog_manager.register_fsm('Greeting', GreetingFSM)
     dialog_manager.register_fsm('CheckIn', CheckInFSM)
@@ -363,258 +669,260 @@ def main():
     """Main function for the voice-enabled Digital Receptionist"""
     global eos_timestamp, latency_measurements, last_speech_timestamp, last_response_time
     
-    print("\n🏥 Voice-Enabled Digital Receptionist")
-    print("Type 'text' to switch to text input mode")
-    print("Type 'voice' to switch to voice input mode (default)")
-    print("Type 'vtext on' to show video segment IDs without playback")
-    print("Type 'video on' to enable video playback")
-    print("Type 'video off' to disable video mode completely")
-    print("Type 'test video' to immediately play a test video")
-    print("Type 'stats' to see latency statistics")
-    print("Type 'exit' to quit\n")
-    print("🔊 Continuous voice mode enabled - press Ctrl+C to switch to text input")
-    
-    # Initialize dialog system
-    dialog_manager = initialize_dialog_system()
-    # Enable video mode by default
-    dialog_manager.set_video_mode(True)
-    
-    # Initialize video player
-    video_player = VideoPlayer(video_dir="videos")
-    
-    # Default to voice input mode
-    input_mode = "voice"
-    # Default to both video modes on
-    vtext_mode = True  # Show segment IDs
-    video_mode = True  # Actually play videos
-    
-    print("📹 Video mode is ON by default (showing segments and playing videos)")
-    print("   Type 'video off' to disable or 'vtext on' for text-only video segments")
-    
-    while True:
-        if input_mode == "voice":
-            print("\n🎤 Voice input mode (press Ctrl+C to switch to text mode)")
-            user_input = capture_voice()
-            
-            # Check if this is a signal to switch to text mode temporarily
-            if user_input == TEXT_MODE_MARKER:
-                text_input = input("\n⌨️ Type your input (or mode command): ")
-                if text_input.lower() == 'exit':
+    try:
+        whisper_thread = WhisperThread()
+
+        # ✅ Prewarm Whisper to trigger all kernels/memory
+        dummy = np.zeros(16000, dtype=np.float32)
+        whisper_thread.model.transcribe_text_numpy(dummy, 16000)
+
+        
+        # Run an inline benchmark before pipeline starts
+        sanity_benchmark(whisper_thread.model, whisper_thread.dr_buffer)
+        
+        # Instantiate and start persistent mic + VAD
+        # ✅ Now it's safe to touch anything Torch-based
+        vad_model, vad_utils = initialize_vad()
+        print("✓ VAD model loaded successfully")
+        mic_manager = LongLivedMicManager(vad_model, vad_utils)
+        mic_manager.on_speech_detected(lambda audio: whisper_thread.enqueue(audio, SAMPLE_RATE))
+        mic_manager.start()
+
+        
+        print("\n🏥 Voice-Enabled Digital Receptionist")
+        print("Type 'text' to switch to text input mode")
+        print("Type 'voice' to switch to voice input mode (default)")
+        print("Type 'vtext on' to show video segment IDs without playback")
+        print("Type 'video on' to enable video playback")
+        print("Type 'video off' to disable video mode completely")
+        print("Type 'test video' to immediately play a test video")
+        print("Type 'stats' to see latency statistics")
+        print("Type 'exit' to quit\n")
+        print("🔊 Continuous voice mode enabled - press Ctrl+C to switch to text input")
+        
+        # Initialize dialog system
+        dialog_manager = initialize_dialog_system()
+        dialog_manager.set_video_mode(True)
+        
+        # Initialize video player
+        video_player = VideoPlayer(video_dir="videos")
+        
+        # Default to voice input mode
+        input_mode = "voice"
+        vtext_mode = True
+        video_mode = True
+        
+        print("📹 Video mode is ON by default (showing segments and playing videos)")
+        print("   Type 'video off' to disable or 'vtext on' for text-only video segments")
+        
+        while True:
+            if input_mode == "voice":
+                print("\n🎤 Voice input mode…")
+                user_input = None
+                while user_input is None:
+                    if whisper_thread.has_result():
+                        user_input = whisper_thread.get_result()
+                    else:
+                        time.sleep(0.05)
+                
+                if user_input == TEXT_MODE_MARKER:
+                    text_input = input("\n⌨️ Type your input (or mode command): ")
+                    if text_input.lower() == 'exit':
+                        break
+                    elif text_input.lower() == 'text':
+                        input_mode = "text"
+                        continue
+                    elif text_input.lower() == 'voice':
+                        input_mode = "voice"
+                        continue
+                    elif text_input.lower() == 'stats':
+                        print(calculate_latency_stats())
+                        continue
+                    elif text_input.lower() == 'vtext on':
+                        dialog_manager.set_video_mode(True)
+                        vtext_mode = True
+                        video_mode = False
+                        print("🤖 DR: Video text mode activated. Responses will show video segments without playback.")
+                        continue
+                    elif text_input.lower() == 'video on':
+                        dialog_manager.set_video_mode(True)
+                        vtext_mode = True
+                        video_mode = True
+                        print("🤖 DR: Video mode activated with playback.")
+                        continue
+                    elif text_input.lower() == 'video off':
+                        dialog_manager.set_video_mode(False)
+                        vtext_mode = False
+                        video_mode = False
+                        print("🤖 DR: Video mode deactivated.")
+                        continue
+                    elif text_input.lower() == 'test video':
+                        print("🧪 Testing immediate video playback...")
+                        test_start = time.time()
+                        success = video_player.play_segments(["C1"])
+                        print(f"[⏱️] Test video command took {(time.time() - test_start)*1000:.2f}ms")
+                        if success:
+                            print("[✓] Test video playback started")
+                        last_response_time = time.time()
+                        continue
+                    else:
+                        user_input = text_input
+                
+                if user_input and user_input != TEXT_MODE_MARKER:
+                    print(f"\n👤 You said: {user_input}")
+                
+            else:  # text mode
+                user_input = input("\n⌨️ You: ")
+                if user_input.lower() == 'exit':
                     break
-                elif text_input.lower() == 'text':
-                    input_mode = "text"
-                    continue
-                elif text_input.lower() == 'voice':
+                elif user_input.lower() == 'voice':
                     input_mode = "voice"
                     continue
-                elif text_input.lower() == 'stats':
+                elif user_input.lower() == 'text':
+                    input_mode = "text"
+                    continue
+                elif user_input.lower() == 'stats':
                     print(calculate_latency_stats())
                     continue
-                elif text_input.lower() == 'vtext on':
+                elif user_input.lower() == 'vtext on':
                     dialog_manager.set_video_mode(True)
                     vtext_mode = True
                     video_mode = False
                     print("🤖 DR: Video text mode activated. Responses will show video segments without playback.")
                     continue
-                elif text_input.lower() == 'video on':
+                elif user_input.lower() == 'video on':
                     dialog_manager.set_video_mode(True)
                     vtext_mode = True
                     video_mode = True
                     print("🤖 DR: Video mode activated with playback.")
                     continue
-                elif text_input.lower() == 'video off':
+                elif user_input.lower() == 'video off':
                     dialog_manager.set_video_mode(False)
                     vtext_mode = False
                     video_mode = False
                     print("🤖 DR: Video mode deactivated.")
                     continue
-                elif text_input.lower() == 'test video':
-                    # Immediately play a test video for timing comparison
+                elif user_input.lower() == 'test video':
                     print("🧪 Testing immediate video playback...")
                     test_start = time.time()
                     success = video_player.play_segments(["C1"])
                     print(f"[⏱️] Test video command took {(time.time() - test_start)*1000:.2f}ms")
                     if success:
                         print("[✓] Test video playback started")
-                    # Update cooldown timer
                     last_response_time = time.time()
                     continue
-                else:
-                    user_input = text_input
+                    
+            # Process the input through dialog manager
+            dialog_start = time.time()
             
-            # Process voice input if we got it
             if user_input and user_input != TEXT_MODE_MARKER:
-                print(f"\n👤 You said: {user_input}")
-            
-        else:  # text mode
-            user_input = input("\n⌨️ You: ")
-            if user_input.lower() == 'exit':
-                break
-            elif user_input.lower() == 'voice':
-                input_mode = "voice"
-                continue
-            elif user_input.lower() == 'text':
-                input_mode = "text"
-                continue
-            elif user_input.lower() == 'stats':
-                print(calculate_latency_stats())
-                continue
-            elif user_input.lower() == 'vtext on':
-                dialog_manager.set_video_mode(True)
-                vtext_mode = True
-                video_mode = False
-                print("🤖 DR: Video text mode activated. Responses will show video segments without playback.")
-                continue
-            elif user_input.lower() == 'video on':
-                dialog_manager.set_video_mode(True)
-                vtext_mode = True
-                video_mode = True
-                print("🤖 DR: Video mode activated with playback.")
-                continue
-            elif user_input.lower() == 'video off':
-                dialog_manager.set_video_mode(False)
-                vtext_mode = False
-                video_mode = False
-                print("🤖 DR: Video mode deactivated.")
-                continue
-            elif user_input.lower() == 'test video':
-                # Test video playback
-                print("🧪 Testing immediate video playback...")
-                test_start = time.time()
-                success = video_player.play_segments(["C1"])
-                print(f"[⏱️] Test video command took {(time.time() - test_start)*1000:.2f}ms")
-                if success:
-                    print("[✓] Test video playback started")
-                # Update cooldown timer
-                last_response_time = time.time()
-                continue
-                
-        # Process the input through dialog manager - Add timing
-        dialog_start = time.time()
-        
-        # Only process if we have input to process
-        if user_input and user_input != TEXT_MODE_MARKER:
-            # Measure the time from EOS to response
-            if eos_timestamp is not None:
-                # Process the input
-                response = dialog_manager.process(user_input)
-                
-                # Record the response timestamp and update cooldown timer
-                response_timestamp = time.time()
-                last_response_time = response_timestamp
-                
-                # Calculate and record latency
-                latency_ms = (response_timestamp - eos_timestamp) * 1000
-                latency_measurements.append(latency_ms)
-                
-                # Extract text and video segments
-                extract_start = time.time()
-                text_response = response
-                segments = None
-                
-                if "[VIDEO:" in response:
-                    segments = extract_video_segments(response)
-                    text_response = response.split("]", 1)[1].strip()
-                    print(f"[⏱️] Segment extraction took {(time.time() - extract_start)*1000:.2f}ms")
-                
-                # Display text response
-                print(f"🤖 DR: {text_response}")
-                print(f"[⏱️] Response latency: {latency_ms:.2f} ms (EOS to response)")
-                print(f"[⏱️] Dialog processing took {(response_timestamp - dialog_start)*1000:.2f}ms")
-                
-                # Show video segments in vtext mode
-                if segments and vtext_mode:
-                    print(f"[📹] Video segments: {' → '.join(segments)}")
-                
-                # Play videos if video mode is on
-                if segments and video_mode:
-                    print("[🎬] Playing video segments...")
+                if eos_timestamp is not None:
+                    response = dialog_manager.process(user_input)
+                    response_timestamp = time.time()
+                    last_response_time = response_timestamp
                     
-                    # Calculate time from last actual speech to playlist command
-                    play_start = time.time()
-                    if last_speech_timestamp is not None:
-                        speech_to_command_ms = (play_start - last_speech_timestamp) * 1000
-                        print(f"[⏱️] Time from last actual speech to playlist command: {speech_to_command_ms:.2f}ms")
+                    latency_ms = (response_timestamp - eos_timestamp) * 1000
+                    latency_measurements.append(latency_ms)
                     
-                    # Calculate time from EOS to playlist command
-                    if eos_timestamp is not None:
-                        eos_to_command_ms = (play_start - eos_timestamp) * 1000
-                        print(f"[⏱️] Time from EOS to playlist command: {eos_to_command_ms:.2f}ms")
+                    extract_start = time.time()
+                    text_response = response
+                    segments = None
                     
-                    # Play the videos with the playlist-based VideoPlayer
-                    success = video_player.play_segments(segments)
+                    if "[VIDEO:" in response:
+                        segments = extract_video_segments(response)
+                        text_response = response.split("]", 1)[1].strip()
+                        print(f"[⏱️] Segment extraction took {(time.time() - extract_start)*1000:.2f}ms")
                     
-                    play_time = (time.time() - play_start) * 1000
-                    print(f"[⏱️] Video play_segments call took {play_time:.2f}ms")
+                    print(f"🤖 DR: {text_response}")
+                    print(f"[⏱️] Response latency: {latency_ms:.2f} ms (EOS to response)")
+                    print(f"[⏱️] Dialog processing took {(response_timestamp - dialog_start)*1000:.2f}ms")
                     
-                    # Calculate total time from last speech to playlist sent
-                    if last_speech_timestamp is not None:
-                        total_speech_to_playlist_ms = speech_to_command_ms + play_time
-                        print(f"[⏱️] Total time from last speech to playlist sent: {total_speech_to_playlist_ms:.2f}ms")
+                    if segments and vtext_mode:
+                        print(f"[📹] Video segments: {' → '.join(segments)}")
                     
-                    # Calculate total time from EOS to playlist sent
-                    if eos_timestamp is not None:
-                        total_eos_to_playlist_ms = eos_to_command_ms + play_time
-                        print(f"[⏱️] Total time from EOS to playlist sent: {total_eos_to_playlist_ms:.2f}ms")
+                    if segments and video_mode:
+                        print("[🎬] Playing video segments...")
+                        
+                        play_start = time.time()
+                        if last_speech_timestamp is not None:
+                            speech_to_command_ms = (play_start - last_speech_timestamp) * 1000
+                            print(f"[⏱️] Time from last actual speech to playlist command: {speech_to_command_ms:.2f}ms")
+                        
+                        if eos_timestamp is not None:
+                            eos_to_command_ms = (play_start - eos_timestamp) * 1000
+                            print(f"[⏱️] Time from EOS to playlist command: {eos_to_command_ms:.2f}ms")
+                        
+                        success = video_player.play_segments(segments)
+                        
+                        play_time = (time.time() - play_start) * 1000
+                        print(f"[⏱️] Video play_segments call took {play_time:.2f}ms")
+                        
+                        if last_speech_timestamp is not None:
+                            total_speech_to_playlist_ms = speech_to_command_ms + play_time
+                            print(f"[⏱️] Total time from last speech to playlist sent: {total_speech_to_playlist_ms:.2f}ms")
+                        
+                        if eos_timestamp is not None:
+                            total_eos_to_playlist_ms = eos_to_command_ms + play_time
+                            print(f"[⏱️] Total time from EOS to playlist sent: {total_eos_to_playlist_ms:.2f}ms")
+                        
+                        if success:
+                            print("[✓] Video playback started")
+                        else:
+                            print("[❌] Error starting video playback")
+                        
+                        last_response_time = time.time()
                     
-                    if success:
-                        print("[✓] Video playback started")
-                    else:
-                        print("[❌] Error starting video playback")
-                    
-                    # Update the cooldown timer after video playback
+                    eos_timestamp = None
+                    last_speech_timestamp = None
+                else:
+                    dialog_start = time.time()
+                    response = dialog_manager.process(user_input)
                     last_response_time = time.time()
-                
-                # Reset the timestamp
-                eos_timestamp = None
-                last_speech_timestamp = None
-            else:
-                # No EOS timestamp (likely text input) - still add timing
-                dialog_start = time.time()
-                response = dialog_manager.process(user_input)
-                
-                # Update cooldown timer
-                last_response_time = time.time()
-                
-                dialog_time = (time.time() - dialog_start) * 1000
-                
-                # Extract text and video segments
-                extract_start = time.time()
-                text_response = response
-                segments = None
-                
-                if "[VIDEO:" in response:
-                    segments = extract_video_segments(response)
-                    text_response = response.split("]", 1)[1].strip()
-                    extract_time = (time.time() - extract_start) * 1000
-                    print(f"[⏱️] Segment extraction took {extract_time:.2f}ms")
-                
-                # Display text response
-                print(f"🤖 DR: {text_response}")
-                print(f"[⏱️] Dialog processing took {dialog_time:.2f}ms")
-                
-                # Show video segments in vtext mode
-                if segments and vtext_mode:
-                    print(f"[📹] Video segments: {' → '.join(segments)}")
+                    dialog_time = (time.time() - dialog_start) * 1000
                     
-                # Play videos if video mode is on
-                if segments and video_mode:
-                    print("[🎬] Playing video segments...")
-                    play_start = time.time()
+                    extract_start = time.time()
+                    text_response = response
+                    segments = None
                     
-                    # Play the videos with the playlist-based VideoPlayer
-                    success = video_player.play_segments(segments)
+                    if "[VIDEO:" in response:
+                        segments = extract_video_segments(response)
+                        text_response = response.split("]", 1)[1].strip()
+                        extract_time = (time.time() - extract_start) * 1000
+                        print(f"[⏱️] Segment extraction took {extract_time:.2f}ms")
                     
-                    play_time = (time.time() - play_start) * 1000
-                    print(f"[⏱️] Video play_segments call took {play_time:.2f}ms")
+                    print(f"🤖 DR: {text_response}")
+                    print(f"[⏱️] Dialog processing took {dialog_time:.2f}ms")
                     
-                    if success:
-                        print("[✓] Video playback started")
-                    else:
-                        print("[❌] Error starting video playback")
-                    
-                    # Update the cooldown timer after video playback
-                    last_response_time = time.time()
+                    if segments and vtext_mode:
+                        print(f"[📹] Video segments: {' → '.join(segments)}")
+                        
+                    if segments and video_mode:
+                        print("[🎬] Playing video segments...")
+                        play_start = time.time()
+                        
+                        success = video_player.play_segments(segments)
+                        
+                        play_time = (time.time() - play_start) * 1000
+                        print(f"[⏱️] Video play_segments call took {play_time:.2f}ms")
+                        
+                        if success:
+                            print("[✓] Video playback started")
+                        else:
+                            print("[❌] Error starting video playback")
+                        
+                        last_response_time = time.time()
+
+    except KeyboardInterrupt:
+        print("\n\nShutting down gracefully...")
+    except Exception as e:
+        print(f"Error in main: {e}")
+    finally:
+        # Cleanup on exit
+        if not USE_INPROCESS_WHISPER:
+            shutdown_whisper_process()
+        print("Goodbye!")
 
 if __name__ == "__main__":
+    # Required for multiprocessing on Windows
+    mp.freeze_support()
     main()

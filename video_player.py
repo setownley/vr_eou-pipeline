@@ -6,8 +6,6 @@ import subprocess
 import logging
 import signal
 import tempfile
-import webbrowser
-import socket
 import sys
 from dmr_client import send_playlist, send_video
 from pathlib import Path
@@ -214,23 +212,6 @@ class VideoPlayer:
         except Exception as e:
             logger.error(f"Error in server monitor thread: {e}")
     
-    def _is_port_in_use(self, port):
-        """Check if a port is already in use"""
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            return s.connect_ex(('localhost', port)) == 0
-    
-    def _open_frontend(self):
-        """Open the DMR frontend in a browser window"""
-        try:
-            # Use a separate thread to avoid blocking
-            threading.Thread(
-                target=lambda: webbrowser.open(self.frontend_url),
-                daemon=True
-            ).start()
-            logger.info(f"Opening DMR frontend at {self.frontend_url}")
-        except Exception as e:
-            logger.error(f"Failed to open frontend: {e}")
-    
     def stop(self):
         """Stop the DMR server and clean up resources"""
         logger.info("Stopping DMR video player...")
@@ -271,43 +252,6 @@ class VideoPlayer:
         with self.play_lock:
             return self.is_playing
     
-    def _process_segment_filenames(self, segments):
-        """Process segment IDs into valid filenames with extension checking
-        
-        Args:
-            segments (list): List of segment IDs
-            
-        Returns:
-            list: Valid video filenames
-        """
-        valid_segments = []
-        
-        for segment in segments:
-            # Check for exact filename match first
-            direct_match = os.path.join(self.video_dir, f"{segment}")
-            # Also try with common extensions
-            mp4_path = os.path.join(self.video_dir, f"{segment}.mp4")
-            webm_path = os.path.join(self.video_dir, f"{segment}.webm")
-            mov_path = os.path.join(self.video_dir, f"{segment}.mov")
-            
-            # Find which one exists
-            if os.path.exists(direct_match) and os.path.isfile(direct_match):
-                valid_segments.append(os.path.basename(direct_match))
-                logger.debug(f"Found direct match: {direct_match}")
-            elif os.path.exists(mp4_path):
-                valid_segments.append(f"{segment}.mp4")
-                logger.debug(f"Found MP4: {mp4_path}")
-            elif os.path.exists(webm_path):
-                valid_segments.append(f"{segment}.webm")
-                logger.debug(f"Found WebM: {webm_path}")
-            elif os.path.exists(mov_path):
-                valid_segments.append(f"{segment}.mov")
-                logger.debug(f"Found MOV: {mov_path}")
-            else:
-                logger.warning(f"Video segment not found: {segment}")
-        
-        return valid_segments
-    
     def play_segments(self, segments):
         start_time = time.time()
         logger.info(f"Starting play_segments for {len(segments)} segments")
@@ -337,71 +281,3 @@ class VideoPlayer:
         except Exception as e:
             logger.error(f"Error in play_segments: {e}")
             return False
-    
-    def _play_segments_thread(self, segments, playback_id):
-        """Thread function that handles the actual playback and state tracking
-
-        Args:
-            segments (list): List of valid video filenames
-            playback_id (str): Unique ID for this playback session
-        """
-        try:
-            # Send the playlist to the DMR server
-            success, message = send_playlist(
-                playlist=segments,
-                interrupt=True,
-                host='127.0.0.1',
-                port=self.manager_port
-            )
-
-            if not success:
-                logger.error(f"Failed to send playlist: {message}")
-                with self.play_lock:
-                    if self.current_playback_id == playback_id:
-                        self.is_playing = False
-                return
-
-            logger.info(f"Playlist sent successfully: {message}")
-
-            # Estimate playback duration based on segments count
-            # This is an approximation - ideally we'd get actual video durations
-            average_segment_duration = 20  # seconds, adjust as needed
-            total_duration = len(segments) * average_segment_duration
-
-            # Wait for estimated playback
-            end_time = time.time() + total_duration
-
-            while time.time() < end_time:
-                # Check if this playback is still valid
-                with self.play_lock:
-                    if self.current_playback_id != playback_id:
-                        logger.info("Playback was superseded by another request")
-                        return
-
-                # Sleep for a bit to avoid busy waiting
-                time.sleep(0.5)
-
-            # Mark playback as complete
-            with self.play_lock:
-                if self.current_playback_id == playback_id:
-                    self.is_playing = False
-                    logger.info("Playback complete")
-
-        except Exception as e:
-            logger.error(f"Error during playback: {e}")
-            with self.play_lock:
-                if self.current_playback_id == playback_id:
-                    self.is_playing = False
-
-# Test function when run directly
-if __name__ == "__main__":
-    player = VideoPlayer()
-    print("Testing VideoPlayer with a few segments...")
-    
-    # Test with some segments
-    test_segments = ["C1", "C2", "DR1"]
-    player.play_segments(test_segments)
-    
-    print("Press Enter to stop playback...")
-    input()
-    player.stop()
