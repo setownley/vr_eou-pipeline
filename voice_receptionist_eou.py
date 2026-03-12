@@ -14,6 +14,7 @@ import multiprocessing as mp
 from multiprocessing import Queue, Process
 import queue  # for queue.Empty exception
 import signal
+import re
 
 from dialog_manager import DialogManager
 from intent_classifier import IntentClassifier
@@ -31,6 +32,7 @@ from whisper_pybind_module import (
 )
 from whisper_thread import WhisperThread
 from eou_checker import EOUChecker
+from smart_turn_checker import SmartTurnChecker
 
 # Configure logging
 logging.basicConfig(
@@ -540,7 +542,7 @@ def _record_and_process_audio():
     try:
         # Create completely new mic manager
         mic_manager = LongLivedMicManager(vad_model, vad_utils)
-        mic_manager.on_speech_detected(lambda audio: whisper_thread.enqueue(audio, SAMPLE_RATE))
+        mic_manager.on_speech_detected(lambda audio: smart_turn.on_audio(audio, whisper_thread, SAMPLE_RATE))
         mic_manager.start()
         print("[✓] Fresh VAD instance started successfully")
     except Exception as e:
@@ -658,12 +660,17 @@ def main():
         # Initialise EOU turn detector
         eou = EOUChecker()
         
+        # Initialise Pipecat SmartTurn
+        smart_turn = SmartTurnChecker()
+        smart_turn.warmup()
+       
+        
         # Instantiate and start persistent mic + VAD
         # ✅ Now it's safe to touch anything Torch-based
         vad_model, vad_utils = initialize_vad()
         print("✓ VAD model loaded successfully")
         mic_manager = LongLivedMicManager(vad_model, vad_utils)
-        mic_manager.on_speech_detected(lambda audio: whisper_thread.enqueue(audio, SAMPLE_RATE))
+        mic_manager.on_speech_detected(lambda audio: smart_turn.on_audio(audio, whisper_thread, SAMPLE_RATE))
         mic_manager.start()
 
         
@@ -827,7 +834,14 @@ def main():
                     
             # Process the input through dialog manager
             dialog_start = time.time()
-            
+
+            # Strip Whisper bracketed artefacts e.g. [clears throat], [laughter]
+            if user_input and user_input != TEXT_MODE_MARKER:
+                user_input = re.sub(r'\[.*?\]', '', user_input).strip()
+                if not user_input:
+                    print(f"[Filter] Ignoring Whisper artefact — no speech content")
+                    continue
+
             if user_input and user_input != TEXT_MODE_MARKER:
                 if eos_timestamp is not None:
                     response = dialog_manager.process(user_input)
